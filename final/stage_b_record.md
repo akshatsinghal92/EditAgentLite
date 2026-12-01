@@ -4,6 +4,18 @@ This is what was run in Stage B of `FINAL_EXPERIMENT_PLAN.md`, what came out, an
 
 **Scope:** this file records the run and descriptive pipeline numbers only. **Whether any condition produces better images is not known yet.** That is measured only by the three blind human ratings in Stage C. Nothing here is a quality result.
 
+## Shared drive (start here)
+
+**https://drive.google.com/drive/folders/1o3Nx9yBoqheQLsNDmtq3IFJe0s_BiIkg?usp=sharing**
+
+The folder holds `stage_b_handoff.zip` (51 MB, sha256 `403c9dd835a1e917f9312cf0f6f80a653a31fc994b7ea28c3f651ecca6cc9fae`), which contains:
+
+- `rating_packet.zip`: the blind rating cards, `rater_1.csv`/`rater_2.csv`/`rater_3.csv` and the rubric `README.md`. **Raters only need this file.** Each rater fills in their own form alone.
+- `final_outputs.tgz`: every dev and test image, the Qwen records and the artifacts. Extract it at the repo root to recreate `outputs/final/` and `outputs/final_artifacts/`. Raters should not open it until their form is finished, because its contact sheets and paths reveal which condition made each image.
+- A `.sha256` file for each. Check a download with `shasum -a 256 -c <file>.sha256`.
+
+The answer key (`rating_key_PRIVATE.csv`) is **not** in the folder. Akshat holds it until all three forms are returned.
+
 ## Provenance
 
 | Item | Value |
@@ -96,7 +108,7 @@ Flag labels on the test split: `incomplete_edit` 7, `unwanted_change` 3, `artifa
    - All 94 v2 Qwen records, dev and test, contain exactly the committed v2 prompt text.
    - No other pipeline file changed; the fix to `final_dev_agreement.py` does not affect the pipeline.
 6. **Contact sheets not committed.** `contact_sheet_*_v*.jpg` label every image by stage, which would break blinding for raters browsing the repo. Commit them after Stage C.
-7. **Shared-store upload and VM shutdown are still pending** (plan steps B6–B7). See the status below.
+7. **Shared store and VM.** The plan names `final_test_outputs.tar.gz`. The tarball was uploaded as `final_outputs.tgz`, inside `stage_b_handoff.zip`, to the shared drive, and it also holds the dev outputs. The VM had not been stopped by the time of this record (plan step B7).
 8. **Stage C tooling was written early.** `prepare_final_ratings.py` and `analyze_final.py` were written and tested with fake data during Stage B. The packet was built once, after the test freeze, from the frozen `ACTIVE=v2`. The script refuses to rebuild while `rating_key_PRIVATE.csv` exists.
 
 ## Handoff status (package B)
@@ -105,6 +117,6 @@ Flag labels on the test split: `incomplete_edit` 7, `unwanted_change` 3, `artifa
 | --- | --- |
 | All condition outputs for every test task, or failure rows | ✅ 30/30 tasks, 90 condition rows, no failures |
 | `conditions_test_v2.csv`, logs, checksums in Git | ✅ |
-| Tarball + sha256 in a shared store | ⏳ on the VM (`~/final_outputs.tgz`) and on Akshat's laptop only. Upload it to the team Drive or a GCS bucket. |
+| Tarball + sha256 in a shared store | ✅ uploaded to the [shared drive folder](https://drive.google.com/drive/folders/1o3Nx9yBoqheQLsNDmtq3IFJe0s_BiIkg?usp=sharing) inside `stage_b_handoff.zip` |
 | GPU host stopped | ⏳ VM left running at Akshat's request |
 | Rating packet built | ✅ 71 cards (30 first, 30 second, 11 repair) and 3 forms. The private key stays with Akshat until all forms are back. |

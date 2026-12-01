@@ -1,0 +1,30 @@
+task_id,stage,reason
+removal_0095_1,automatic,Pilot source image (prompts were informed by pilot outputs).
+removal_0287_1,manual,Named cup is not clearly visible on the desk (same decision as pilot screen).
+removal_0580_7,manual,Named bowl is ambiguous in the source image (same decision as pilot screen).
+removal_0607_1,automatic,Pilot source image (prompts were informed by pilot outputs).
+removal_1007_5,manual,Named dish rack is ambiguous in the source image (same decision as pilot screen).
+removal_0088_0,automatic,Pilot source image (prompts were informed by pilot outputs).
+removal_0204_1,automatic,Pilot source image (prompts were informed by pilot outputs).
+removal_0868_6,manual,"Whole image is tree canopy; ""tree part in the upper-right corner"" has no distinct target."
+removal_0707_7,manual,"""A car"" is ambiguous: many cars are visible."
+removal_0462_3,manual,"Which vertical post is the ""signpost closest to the foreground"" is ambiguous."
+removal_0222_0,manual,Several glasses near the plate; the named empty glass is ambiguous.
+removal_0002_0,manual,Named utensils are not clearly visible.
+removal_0832_2,manual,"Which ""plastic containers surrounding the food"" is ambiguous."
+removal_0091_7,manual,No stove is visible in the source image.
+removal_0494_2,manual,No utility tank is clearly visible.
+removal_1298_0,manual,"Woman holds a banana, not a beverage; named target absent."
+removal_0229_5,manual,"Which ""central"" metal structure is meant is ambiguous."
+removal_0317_7,manual,No distinct elephant shadow is visible on the right.
+removal_0308_7,manual,The electric cable right of the sink is not clearly visible.
+lighting_0093_0,automatic,Pilot source image (prompts were informed by pilot outputs).
+lighting_0309_5,automatic,Pilot source image (prompts were informed by pilot outputs).
+lighting_0627_1,automatic,Pilot source image (prompts were informed by pilot outputs).
+lighting_0675_3,automatic,Pilot source image (prompts were informed by pilot outputs).
+lighting_0070_6,manual,"Mood change (""dusk-like appearance""), not a global brightness change."
+lighting_1025_3,manual,Requests a generated sunlight effect.
+lighting_0495_3,manual,"Mood change (""midnight ambiance"")."
+lighting_0808_3,manual,Requests a generated sunny-day effect.
+lighting_0602_7,manual,Local lighting change (lamp on the dining table).
+lighting_0221_4,manual,Local lighting change (top-left part of the image).

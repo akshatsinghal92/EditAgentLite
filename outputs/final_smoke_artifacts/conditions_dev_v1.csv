@@ -1,0 +1,7 @@
+task_id,category,split,prompt_version,condition,status,selected_stage,selected_image,edit_actions,bagel_calls,tool_calls,qwen_calls,seconds,note
+removal_0808_1,removal,dev,v1,one_shot,ok,first,outputs/final_smoke/removal_0808_1/first/edited.png,1,1,0,0,47.992,
+removal_0808_1,removal,dev,v1,two_sample,ok,first,outputs/final_smoke/removal_0808_1/first/edited.png,2,2,0,1,122.335,
+removal_0808_1,removal,dev,v1,editagentlite,ok,first,outputs/final_smoke/removal_0808_1/first/edited.png,1,1,0,1,57.716,stop_pass
+lighting_1126_7,lighting,dev,v1,one_shot,ok,first,outputs/final_smoke/lighting_1126_7/first/edited.png,1,0,1,0,0.115,
+lighting_1126_7,lighting,dev,v1,two_sample,ok,second,outputs/final_smoke/lighting_1126_7/second/edited.png,2,0,2,1,12.622,
+lighting_1126_7,lighting,dev,v1,editagentlite,ok,repair,outputs/final_smoke/lighting_1126_7/v1/repair/edited.png,2,0,2,2,89.178,repaired; compare picked repair

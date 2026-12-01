@@ -2,15 +2,21 @@
 
 **Team:** Akshat Singhal, Ashvin Sehgal, Shubhangi Katariyar  
 **Project:** EditAgentLite — a budget-aware, feedback-driven image-editing agent  
-**Report status:** Automated pilot complete; independent human ratings have not been collected.
+**Report status:** Automated pilot and blind human ratings complete (two raters on all 10 candidates, plus a third blind vote on the 7 cases where they disagreed).
 
 ## 1. Executive summary
 
 This pilot tests a small part of our proposed workflow: make an initial image edit, ask a vision-language model (VLM) to inspect it, classify a possible failure, and selectively make one repair. We used eight real-image, single-instruction tasks from Complex-Edit: four object removals and four global-brightness edits. BAGEL handled removal; a deterministic Pillow brightness operation handled lighting; Qwen3-VL-4B-Thinking reviewed all eight results. After that frozen run, we also ran one clearly separated BAGEL spoon-removal repair as an extra, out-of-protocol check.
 
-All eight first edits completed, all eight received a Qwen response, and the first two executable failures in manifest order received a repair. Qwen marked all four removal outputs `pass` and all four brightness outputs `incomplete_edit`. The two selected brightness repairs ran using a brightness factor of 1.5. These are **automated checks and execution outcomes**, not human quality scores. Because the rating forms are still blank, the project cannot yet report first-edit success, Qwen false-acceptance rate, or whether the repairs improved image quality.
+All eight first edits completed, all eight received a Qwen response, and the first two executable failures in manifest order received a repair. Qwen marked all four removal outputs `pass` and all four brightness outputs `incomplete_edit`. The two selected brightness repairs ran using a brightness factor of 1.5.
 
-The pilot demonstrates that the models and tool can be connected in a small sequential workflow on one L4 GPU. It does not establish that feedback improves editing, that Qwen's judgments are correct, or that EditAgentLite outperforms EditAgent or another baseline.
+Blind human ratings (majority of up to three raters per component) give these results:
+- **First edits:** 4/8 were full successes, 2/4 removals and 2/4 lighting edits.
+- **Qwen's checks:** they matched the human verdict on only 4/8 tasks. Of its 4 `pass` labels, 2 were false acceptances (the phone-and-stand and chair removals). Of its 4 `incomplete_edit` flags, 2 were false rejections (lighting edits that humans rated fully successful). Every label simply followed the edit type.
+- **Repairs:** one of the two turned a failed lighting edit into a full success (`lighting_0093_0`). The other fixed preservation but was still judged not bright enough (`lighting_0309_5`).
+- **Usability:** every rater marked every candidate as usable.
+
+The pilot demonstrates that the models and tool can be connected in a small sequential workflow on one L4 GPU. With eight tasks, it does not establish that feedback improves editing or that EditAgentLite outperforms EditAgent or another baseline. It does show that Qwen's check, as prompted here, is not yet a reliable judge.
 
 ## 2. Research question and motivation
 
@@ -65,15 +71,46 @@ The model and implementation identifiers are recorded in [`PILOT_HANDOFF.md`](PI
 
 **Counts and denominators:** 8/8 first-edit executions completed (0 execution failures); 8/8 Qwen checks returned valid labels; 4/8 were labeled `pass`, 4/8 `incomplete_edit`; 2/2 selected repairs executed. The first-edit route counts were 4 BAGEL and 4 Pillow. The repair route count was 2 Pillow/tool calls. No removal task was flagged by Qwen, so both selected repairs were lighting edits.
 
-These labels are Qwen's opinions, not ground truth. In particular, the four `pass` decisions cannot be interpreted as four successful edits without the planned human ratings. The four lighting first outputs were flagged, but the team has not rated them either.
+These labels are Qwen's opinions, not ground truth. Section 5.2 compares them with the human ratings.
 
-### 5.2 Repair example
+### 5.2 Human ratings
 
-For `lighting_0093_0`, Qwen labeled the initial Pillow output incomplete and proposed a brightness factor of 1.5. The workflow generated a repair from the original source and preserved both candidates. The figure below is a visual example of the source, first output, and repair; no human score has been assigned.
+All 10 candidates (8 first edits and 2 repairs) were shown as blind cards. Each card showed the source, the instruction and one candidate, with no stage or model. Two raters scored every card on `requested_change`, `preservation` and `usability` (1/0). The two agreed on all three components for only 3 of 10 cards, so a third rater scored the other 7 blind. Each component takes the majority vote, and **full success** means all three components are 1. Per-rater votes are in [`ratings.csv`](outputs/pilot_artifacts/ratings.csv) and the consensus in [`ratings_consensus.csv`](outputs/pilot_artifacts/ratings_consensus.csv).
+
+| Task | Stage | Requested change | Preservation | Usability | Full success | Qwen check label |
+| --- | --- | :---: | :---: | :---: | :---: | --- |
+| `removal_0088_0` (spoon) | first | 1 | 1 | 1 | **1** | `pass` |
+| `removal_0095_1` (baseball bat) | first | 1 | 1 | 1 | **1** | `pass` |
+| `removal_0204_1` (phone and stand) | first | 1 | 0 | 1 | 0 | `pass` (false acceptance) |
+| `removal_0607_1` (chair) | first | 0 | 0 | 1 | 0 | `pass` (false acceptance) |
+| `lighting_0093_0` | first | 0 | 1 | 1 | 0 | `incomplete_edit` (correct flag) |
+| `lighting_0093_0` | repair | 1 | 1 | 1 | **1** | — |
+| `lighting_0309_5` | first | 0 | 0 | 1 | 0 | `incomplete_edit` (correct flag) |
+| `lighting_0309_5` | repair | 0 | 1 | 1 | 0 | — |
+| `lighting_0627_1` | first | 1 | 1 | 1 | **1** | `incomplete_edit` (false rejection) |
+| `lighting_0675_3` | first | 1 | 1 | 1 | **1** | `incomplete_edit` (false rejection) |
+
+**Counts and denominators:**
+- **First-edit full success:** 4/8 (removal 2/4, lighting 2/4).
+- **Qwen check vs humans:** 4/8 agree.
+  - 2/4 `pass` labels were false acceptances.
+  - 2/4 flags were false rejections.
+  - 2/4 flags were correct.
+- **Repairs:** 1/2 reached full success.
+  - `finalize_ratings.py` scores both repairs as "improved", because it compares the sum of the three components and neither lowered preservation or usability.
+  - For `lighting_0309_5`, the improvement is in preservation only: brightening was still not judged sufficient.
+- **With repairs:** if the repaired candidate replaces the first edit for the two repaired tasks, 5/8 tasks reach full success.
+- **Usability:** all 10 candidates were rated usable by every rater, so this component did not discriminate between candidates in the pilot.
+
+Qwen labelled every removal `pass` and every lighting edit `incomplete_edit`, and humans contradict it in both directions. Its labels followed the edit type, not the image. With eight tasks, these are counts, not rates, and support no statistical claim.
+
+### 5.3 Repair example
+
+For `lighting_0093_0`, Qwen labeled the initial Pillow output incomplete and proposed a brightness factor of 1.5. The workflow generated a repair from the original source and preserved both candidates. Humans rated the first edit as failing the requested change and the repair as a full success. This is the one pilot case where a repair turned a failure into a success.
 
 ![Source, first edit, and repair for lighting_0093_0](outputs/pilot_artifacts/representative.png)
 
-### 5.3 Earlier component and route smoke tests
+### 5.4 Earlier component and route smoke tests
 
 Before the frozen eight-task run, the team exercised the components separately to check that the environment and image paths worked. These are engineering smoke tests and are **not added to the eight-task benchmark counts**.
 
@@ -85,7 +122,7 @@ Before the frozen eight-task run, the team exercised the components separately t
 | Pillow lighting tool | Four edits at about 0.01 s each | Very low-cost deterministic route; the formal run shows Qwen flagged all four initial lighting outputs. |
 | One-task route-selection prototype | The saved route record selected inpainting for the spoon task as the cheap route | Some exploratory files were subsequently overwritten and the review records conflict, so this is not treated as a valid quality result. |
 
-### 5.4 Extra BAGEL removal repair (outside frozen protocol)
+### 5.5 Extra BAGEL removal repair (outside frozen protocol)
 
 At the team's request, we ran one additional BAGEL edit for `removal_0088_0` after the frozen pilot. It used the **original** spoon image, the instruction “Remove the spoon in the bottom left and fill the area with the surrounding table texture,” seed 2026, and BAGEL-7B-MoT NF4 with 30 timesteps. The output was written to a separate `extra_repair/` directory. This run is not included in the eight first-edit results, the two planned repair attempts, or any main-pilot denominator.
 
@@ -132,20 +169,25 @@ The repository does not contain a GCP billing export. The report therefore gives
 - Qwen returned eight structured decisions, and the two first flagged failures with supported actions were repaired from their original sources.
 - Raw responses, parsed records, run logs, measurements, checksums, and both first/repaired candidates for the repaired tasks were saved.
 
+### Established by blind human ratings
+
+- First-edit full success was 4/8, with 2/4 for each edit type.
+- Qwen's check agreed with the human verdict on 4/8 first edits: 2 false acceptances (both removals) and 2 false rejections (both lighting). Its labels tracked the edit type, not the image.
+- One of the two lighting repairs turned a failed first edit into a full success; the other improved preservation but still fell short on the requested change.
+
 ### Still unknown
 
-- Human first-edit success, preservation, and usability scores.
-- Whether Qwen's four `pass` labels are correct, including its false-acceptance count.
-- Human-rated outcomes for the two in-protocol repairs. The extra BAGEL repair received only the informal visual comparison in Section 5.4.
+- Whether a revised Qwen prompt can judge edits rather than edit types. The final project tunes the prompt on separate development tasks.
+- Whether a BAGEL repair (a rewritten removal instruction) helps. No removal was flagged in protocol, and the extra BAGEL repair received only the informal visual comparison in Section 5.5.
 - Whether this workflow is better or cheaper at equal quality than a baseline such as one-shot editing or sample-and-select.
 - Statistical or dataset-wide performance. Eight tasks are a feasibility pilot only.
 
 ## 8. Difficulties and limitations
 
-1. **Human quality evaluation is unfinished.** Two independent people must rate all ten blind candidates (eight first outputs plus two repairs) for request fulfillment, preservation, and usability. A third blind vote is required for ties. The prepared forms are empty; no human metrics are reported here.
+1. **Human ratings are noisy and the usability item did not discriminate.** The two raters agreed on all three components for only 3 of 10 cards, so 7 needed a third blind vote. Every rater marked every candidate usable, so the rubric's usability definition is too loose to separate candidates. The raters were team members who knew the pipeline existed, although each card was blind to stage and model.
 2. **Timing records disagree.** The Stage B per-call model-load sum is longer than the Stage B wall interval. Runtime claims should use the caveat above until the logger is audited.
-3. **Qwen is only an automated judge.** It may miss subtle residual objects or unintended changes. Its labels are reported as model outputs, not success percentages.
-4. **Only two repairs were allowed in the frozen protocol.** Its first two executable flagged cases were both lighting tasks. The additional spoon removal repair described in Section 5.4 is out of protocol, unscored by human raters, and does not show a general feedback benefit.
+3. **Qwen is an unreliable judge here.** Against the human verdicts it made 2 false acceptances and 2 false rejections out of 8 checks, and its labels followed the edit type. Its labels are reported as model outputs, not success rates.
+4. **Only two repairs were allowed in the frozen protocol.** Its first two executable flagged cases were both lighting tasks. The additional spoon removal repair described in Section 5.5 is out of protocol, unscored by human raters, and does not show a general feedback benefit.
 5. **The two repair actions are deterministic.** The Qwen factor 1.5 changed the Pillow parameter; it did not invoke a second learned image editor. This tests parameter feedback for lighting, not repair capability of BAGEL.
 6. **Human intervention is present.** OpenCV inpainting uses manually drawn masks. This route serves as a cheap tool comparison, not autonomous object localization.
 7. **Small and narrow sample.** Four removals and four brightness edits do not cover the wider editing task distribution or the complexity levels of the full benchmark.
@@ -153,8 +195,8 @@ The repository does not contain a GCP billing export. The report therefore gives
 
 ## 9. Next steps
 
-1. Have two independent raters complete [`rating_packet/`](outputs/pilot_artifacts/rating_packet/), without opening the key until their forms are complete. Resolve component-level disagreements with a third blind rating.
-2. Run [`scripts/finalize_ratings.py`](scripts/finalize_ratings.py) on the completed forms to produce the frozen ratings and calculate first-edit success, Qwen false acceptances, and repair outcomes.
+1. Have all three members rate every candidate in the final study, so a majority always exists without a tie-break round.
+2. Tighten the written usability definition, and revise the Qwen check prompt on development tasks only before any test run.
 3. Audit the timer boundaries in the runner and preserve both monotonic durations and supervisor timestamps for the next run.
 4. For the final course project, expand toward the planned 40-task target, compare the selective-feedback workflow with a one-shot and a sampling baseline, and report quality alongside model calls, latency, and cost.
 5. Keep claims proportional to the evidence: describe this as an early workflow and feasibility pilot until human ratings and baseline comparisons are complete.
@@ -166,8 +208,8 @@ The repository does not contain a GCP billing export. The report therefore gives
 - Qwen decisions and raw-record pointers: [`checks.jsonl`](outputs/pilot_artifacts/checks.jsonl)
 - Repairs: [`repair_outputs.jsonl`](outputs/pilot_artifacts/repair_outputs.jsonl)
 - Extra out-of-protocol removal run: [`extra_removal_0088_note.md`](outputs/pilot_artifacts/extra_removal_0088_note.md), [`extra_removal_0088_run.json`](outputs/pilot_artifacts/extra_removal_0088_run.json), and [`extra_removal_comparison.png`](outputs/pilot_artifacts/extra_removal_comparison.png)
-- Machine-readable totals: [`results_pending.json`](outputs/pilot_artifacts/results_pending.json)
-- Human-evaluation packet: [`rating_packet/`](outputs/pilot_artifacts/rating_packet/)
+- Machine-readable totals: [`results_final.json`](outputs/pilot_artifacts/results_final.json) (the automated-only snapshot remains in [`results_pending.json`](outputs/pilot_artifacts/results_pending.json))
+- Human-evaluation packet and forms: [`rating_packet/`](outputs/pilot_artifacts/rating_packet/); combined votes in [`ratings.csv`](outputs/pilot_artifacts/ratings.csv) and consensus in [`ratings_consensus.csv`](outputs/pilot_artifacts/ratings_consensus.csv), produced by [`scripts/finalize_ratings.py`](scripts/finalize_ratings.py)
 
 ## References
 

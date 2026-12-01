@@ -43,3 +43,7 @@ The smoke images were looked at once, only to confirm the plumbing works. They a
 ## Backup
 
 After the smoke test, the VM was stopped and its disk was snapshotted as `editagentlite-final-stage-a` (us-east1, about 62 GB stored). If the VM is lost, create a new `g2-standard-8` + L4 Spot VM from this snapshot. It already holds both environments, both checkpoints, the code and the 39 source images.
+
+## Stage B runs (2026-12-01 UTC)
+
+The dev runs (prompts v1 and v2) and the test run (v2) were all on this host, from 05:45 to 19:30 UTC, with no Spot preemption. Model loads matched the smoke test: BAGEL about 161 s and Qwen about 56 s cold. Mean call times were about 51 s per BAGEL edit and about 53–60 s per successful Qwen call. A Qwen call that failed to parse took about 234 s. Run details, the output checksums and the deviations from the plan are in `final/stage_b_record.md`. As of the Stage B commit, the VM was still running (not stopped) at Akshat's request.

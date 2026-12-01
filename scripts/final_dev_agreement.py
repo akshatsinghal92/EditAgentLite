@@ -49,11 +49,15 @@ def main():
             path = images / task["task_id"] / version / "qwen" / "check.json"
             record = json.loads(path.read_text()) if path.exists() else {}
             label = (record.get("decision") or {}).get("label") or record.get("status", "missing")
-            qwen_pass = label == "pass"
+            # The pipeline treats an unparseable check as unflagged (stop, no repair),
+            # so it counts as "pass" here too.
+            qwen_pass = label in ("pass", "parse_failed")
             match = qwen_pass == (human[task["task_id"]] == "1")
             agree += match
             rows.append(f"| {task['task_id']} | {human[task['task_id']]} | {label} | {'yes' if match else 'NO'} |")
-        print(f"\n### Prompt {version}: Qwen agrees with dev verdicts on {agree}/{len(dev)}\n")
+        parse_failed = sum("parse_failed" in row for row in rows)
+        print(f"\n### Prompt {version}: Qwen agrees with dev verdicts on {agree}/{len(dev)}"
+              f" ({parse_failed} parse_failed, scored as pass)\n")
         print("| Task | Human pass | Qwen label | Agree |\n| --- | --- | --- | --- |")
         print("\n".join(rows))
 

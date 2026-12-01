@@ -1,0 +1,91 @@
+task_id,category,split,prompt_version,condition,status,selected_stage,selected_image,edit_actions,bagel_calls,tool_calls,qwen_calls,seconds,note
+removal_0798_1,removal,test,v2,one_shot,ok,first,outputs/final/removal_0798_1/first/edited.png,1,1,0,0,52.659,
+removal_0798_1,removal,test,v2,two_sample,ok,first,outputs/final/removal_0798_1/first/edited.png,2,2,0,1,164.141,
+removal_0798_1,removal,test,v2,editagentlite,ok,first,outputs/final/removal_0798_1/first/edited.png,1,1,0,1,286.742,check_parse_failed
+removal_0069_5,removal,test,v2,one_shot,ok,first,outputs/final/removal_0069_5/first/edited.png,1,1,0,0,50.606,
+removal_0069_5,removal,test,v2,two_sample,ok,first,outputs/final/removal_0069_5/first/edited.png,2,2,0,1,111.355,
+removal_0069_5,removal,test,v2,editagentlite,ok,first,outputs/final/removal_0069_5/first/edited.png,1,1,0,1,283.573,check_parse_failed
+removal_0249_3,removal,test,v2,one_shot,ok,first,outputs/final/removal_0249_3/first/edited.png,1,1,0,0,50.659,
+removal_0249_3,removal,test,v2,two_sample,ok,second,outputs/final/removal_0249_3/second/edited.png,2,2,0,1,106.681,
+removal_0249_3,removal,test,v2,editagentlite,ok,repair,outputs/final/removal_0249_3/v2/repair/edited.png,2,2,0,2,177.612,repaired; compare picked repair
+removal_0085_1,removal,test,v2,one_shot,ok,first,outputs/final/removal_0085_1/first/edited.png,1,1,0,0,50.691,
+removal_0085_1,removal,test,v2,two_sample,ok,first,outputs/final/removal_0085_1/first/edited.png,2,2,0,1,337.768,compare failed; first kept
+removal_0085_1,removal,test,v2,editagentlite,ok,first,outputs/final/removal_0085_1/first/edited.png,2,2,0,2,140.517,compare failed; first kept
+removal_0009_0,removal,test,v2,one_shot,ok,first,outputs/final/removal_0009_0/first/edited.png,1,1,0,0,50.807,
+removal_0009_0,removal,test,v2,two_sample,ok,second,outputs/final/removal_0009_0/second/edited.png,2,2,0,1,108.297,
+removal_0009_0,removal,test,v2,editagentlite,ok,repair,outputs/final/removal_0009_0/v2/repair/edited.png,2,2,0,2,166.878,repaired; compare picked repair
+removal_0286_5,removal,test,v2,one_shot,ok,first,outputs/final/removal_0286_5/first/edited.png,1,1,0,0,50.76,
+removal_0286_5,removal,test,v2,two_sample,ok,first,outputs/final/removal_0286_5/first/edited.png,2,2,0,1,336.996,compare failed; first kept
+removal_0286_5,removal,test,v2,editagentlite,ok,first,outputs/final/removal_0286_5/first/edited.png,1,1,0,1,284.155,check_parse_failed
+removal_0192_0,removal,test,v2,one_shot,ok,first,outputs/final/removal_0192_0/first/edited.png,1,1,0,0,50.653,
+removal_0192_0,removal,test,v2,two_sample,ok,first,outputs/final/removal_0192_0/first/edited.png,2,2,0,1,337.461,compare failed; first kept
+removal_0192_0,removal,test,v2,editagentlite,ok,first,outputs/final/removal_0192_0/first/edited.png,1,1,0,1,285.309,check_parse_failed
+removal_0398_3,removal,test,v2,one_shot,ok,first,outputs/final/removal_0398_3/first/edited.png,1,1,0,0,50.616,
+removal_0398_3,removal,test,v2,two_sample,ok,first,outputs/final/removal_0398_3/first/edited.png,2,2,0,1,338.635,compare failed; first kept
+removal_0398_3,removal,test,v2,editagentlite,ok,first,outputs/final/removal_0398_3/first/edited.png,1,1,0,1,74.905,stop_pass
+removal_0314_0,removal,test,v2,one_shot,ok,first,outputs/final/removal_0314_0/first/edited.png,1,1,0,0,50.667,
+removal_0314_0,removal,test,v2,two_sample,ok,first,outputs/final/removal_0314_0/first/edited.png,2,2,0,1,337.091,compare failed; first kept
+removal_0314_0,removal,test,v2,editagentlite,ok,first,outputs/final/removal_0314_0/first/edited.png,1,1,0,1,106.974,stop_pass
+removal_0351_5,removal,test,v2,one_shot,ok,first,outputs/final/removal_0351_5/first/edited.png,1,1,0,0,50.67,
+removal_0351_5,removal,test,v2,two_sample,ok,second,outputs/final/removal_0351_5/second/edited.png,2,2,0,1,125.863,
+removal_0351_5,removal,test,v2,editagentlite,ok,first,outputs/final/removal_0351_5/first/edited.png,2,2,0,2,194.348,repaired; compare picked first
+removal_1722_4,removal,test,v2,one_shot,ok,first,outputs/final/removal_1722_4/first/edited.png,1,1,0,0,50.767,
+removal_1722_4,removal,test,v2,two_sample,ok,second,outputs/final/removal_1722_4/second/edited.png,2,2,0,1,262.263,
+removal_1722_4,removal,test,v2,editagentlite,ok,first,outputs/final/removal_1722_4/first/edited.png,1,1,0,1,89.993,stop_pass
+removal_0066_2,removal,test,v2,one_shot,ok,first,outputs/final/removal_0066_2/first/edited.png,1,1,0,0,50.682,
+removal_0066_2,removal,test,v2,two_sample,ok,second,outputs/final/removal_0066_2/second/edited.png,2,2,0,1,143.406,
+removal_0066_2,removal,test,v2,editagentlite,ok,first,outputs/final/removal_0066_2/first/edited.png,1,1,0,1,283.471,check_parse_failed
+removal_0075_2,removal,test,v2,one_shot,ok,first,outputs/final/removal_0075_2/first/edited.png,1,1,0,0,50.772,
+removal_0075_2,removal,test,v2,two_sample,ok,first,outputs/final/removal_0075_2/first/edited.png,2,2,0,1,338.866,compare failed; first kept
+removal_0075_2,removal,test,v2,editagentlite,ok,first,outputs/final/removal_0075_2/first/edited.png,1,1,0,1,283.593,check_parse_failed
+removal_1392_2,removal,test,v2,one_shot,ok,first,outputs/final/removal_1392_2/first/edited.png,1,1,0,0,50.663,
+removal_1392_2,removal,test,v2,two_sample,ok,first,outputs/final/removal_1392_2/first/edited.png,2,2,0,1,337.49,compare failed; first kept
+removal_1392_2,removal,test,v2,editagentlite,ok,first,outputs/final/removal_1392_2/first/edited.png,2,2,0,2,357.824,repaired; compare picked first
+removal_0668_3,removal,test,v2,one_shot,ok,first,outputs/final/removal_0668_3/first/edited.png,1,1,0,0,50.753,
+removal_0668_3,removal,test,v2,two_sample,ok,second,outputs/final/removal_0668_3/second/edited.png,2,2,0,1,163.318,
+removal_0668_3,removal,test,v2,editagentlite,ok,first,outputs/final/removal_0668_3/first/edited.png,1,1,0,1,218.59,stop_pass
+lighting_0504_0,lighting,test,v2,one_shot,ok,first,outputs/final/lighting_0504_0/first/edited.png,1,0,1,0,0.092,
+lighting_0504_0,lighting,test,v2,two_sample,ok,first,outputs/final/lighting_0504_0/first/edited.png,2,0,2,1,20.463,
+lighting_0504_0,lighting,test,v2,editagentlite,ok,first,outputs/final/lighting_0504_0/first/edited.png,1,0,1,1,57.57,stop_pass
+lighting_0001_6,lighting,test,v2,one_shot,ok,first,outputs/final/lighting_0001_6/first/edited.png,1,0,1,0,0.114,
+lighting_0001_6,lighting,test,v2,two_sample,ok,first,outputs/final/lighting_0001_6/first/edited.png,2,0,2,1,71.248,
+lighting_0001_6,lighting,test,v2,editagentlite,ok,first,outputs/final/lighting_0001_6/first/edited.png,1,0,1,1,36.722,stop_pass
+lighting_0058_5,lighting,test,v2,one_shot,ok,first,outputs/final/lighting_0058_5/first/edited.png,1,0,1,0,0.127,
+lighting_0058_5,lighting,test,v2,two_sample,ok,second,outputs/final/lighting_0058_5/second/edited.png,2,0,2,1,179.296,
+lighting_0058_5,lighting,test,v2,editagentlite,ok,repair,outputs/final/lighting_0058_5/v2/repair/edited.png,2,0,2,2,283.892,repaired; compare picked repair
+lighting_0092_7,lighting,test,v2,one_shot,ok,first,outputs/final/lighting_0092_7/first/edited.png,1,0,1,0,0.112,
+lighting_0092_7,lighting,test,v2,two_sample,ok,first,outputs/final/lighting_0092_7/first/edited.png,2,0,2,1,16.85,
+lighting_0092_7,lighting,test,v2,editagentlite,ok,first,outputs/final/lighting_0092_7/first/edited.png,1,0,1,1,28.883,stop_pass
+lighting_0273_1,lighting,test,v2,one_shot,ok,first,outputs/final/lighting_0273_1/first/edited.png,1,0,1,0,0.078,
+lighting_0273_1,lighting,test,v2,two_sample,ok,second,outputs/final/lighting_0273_1/second/edited.png,2,0,2,1,62.081,
+lighting_0273_1,lighting,test,v2,editagentlite,ok,first,outputs/final/lighting_0273_1/first/edited.png,2,0,2,2,111.626,repaired; compare picked first
+lighting_0069_6,lighting,test,v2,one_shot,ok,first,outputs/final/lighting_0069_6/first/edited.png,1,0,1,0,0.073,
+lighting_0069_6,lighting,test,v2,two_sample,ok,second,outputs/final/lighting_0069_6/second/edited.png,2,0,2,1,29.549,
+lighting_0069_6,lighting,test,v2,editagentlite,ok,first,outputs/final/lighting_0069_6/first/edited.png,1,0,1,1,40.531,stop_pass
+lighting_0537_0,lighting,test,v2,one_shot,ok,first,outputs/final/lighting_0537_0/first/edited.png,1,0,1,0,0.117,
+lighting_0537_0,lighting,test,v2,two_sample,ok,second,outputs/final/lighting_0537_0/second/edited.png,2,0,2,1,66.844,
+lighting_0537_0,lighting,test,v2,editagentlite,ok,first,outputs/final/lighting_0537_0/first/edited.png,1,0,1,1,14.23,stop_pass
+lighting_0002_2,lighting,test,v2,one_shot,ok,first,outputs/final/lighting_0002_2/first/edited.png,1,0,1,0,0.098,
+lighting_0002_2,lighting,test,v2,two_sample,ok,first,outputs/final/lighting_0002_2/first/edited.png,2,0,2,1,64.941,
+lighting_0002_2,lighting,test,v2,editagentlite,ok,first,outputs/final/lighting_0002_2/first/edited.png,1,0,1,1,14.029,stop_pass
+lighting_0832_4,lighting,test,v2,one_shot,ok,first,outputs/final/lighting_0832_4/first/edited.png,1,0,1,0,0.108,
+lighting_0832_4,lighting,test,v2,two_sample,ok,second,outputs/final/lighting_0832_4/second/edited.png,2,0,2,1,30.282,
+lighting_0832_4,lighting,test,v2,editagentlite,ok,first,outputs/final/lighting_0832_4/first/edited.png,1,0,1,1,24.443,stop_pass
+lighting_1447_0,lighting,test,v2,one_shot,ok,first,outputs/final/lighting_1447_0/first/edited.png,1,0,1,0,0.135,
+lighting_1447_0,lighting,test,v2,two_sample,ok,first,outputs/final/lighting_1447_0/first/edited.png,2,0,2,1,39.851,
+lighting_1447_0,lighting,test,v2,editagentlite,ok,repair,outputs/final/lighting_1447_0/v2/repair/edited.png,2,0,2,2,87.783,repaired; compare picked repair
+lighting_1214_2,lighting,test,v2,one_shot,ok,first,outputs/final/lighting_1214_2/first/edited.png,1,0,1,0,0.062,
+lighting_1214_2,lighting,test,v2,two_sample,ok,second,outputs/final/lighting_1214_2/second/edited.png,2,0,2,1,42.071,
+lighting_1214_2,lighting,test,v2,editagentlite,ok,first,outputs/final/lighting_1214_2/first/edited.png,2,0,2,2,93.265,repaired; compare picked first
+lighting_0177_3,lighting,test,v2,one_shot,ok,first,outputs/final/lighting_0177_3/first/edited.png,1,0,1,0,0.124,
+lighting_0177_3,lighting,test,v2,two_sample,ok,first,outputs/final/lighting_0177_3/first/edited.png,2,0,2,1,41.724,
+lighting_0177_3,lighting,test,v2,editagentlite,ok,repair,outputs/final/lighting_0177_3/v2/repair/edited.png,2,0,2,2,103.541,repaired; compare picked repair
+lighting_0096_4,lighting,test,v2,one_shot,ok,first,outputs/final/lighting_0096_4/first/edited.png,1,0,1,0,0.126,
+lighting_0096_4,lighting,test,v2,two_sample,ok,second,outputs/final/lighting_0096_4/second/edited.png,2,0,2,1,213.728,
+lighting_0096_4,lighting,test,v2,editagentlite,ok,first,outputs/final/lighting_0096_4/first/edited.png,2,0,2,2,243.562,repaired; compare picked first
+lighting_0161_5,lighting,test,v2,one_shot,ok,first,outputs/final/lighting_0161_5/first/edited.png,1,0,1,0,0.102,
+lighting_0161_5,lighting,test,v2,two_sample,ok,first,outputs/final/lighting_0161_5/first/edited.png,2,0,2,1,7.308,
+lighting_0161_5,lighting,test,v2,editagentlite,ok,first,outputs/final/lighting_0161_5/first/edited.png,1,0,1,1,19.113,stop_pass
+lighting_0566_5,lighting,test,v2,one_shot,ok,first,outputs/final/lighting_0566_5/first/edited.png,1,0,1,0,0.098,
+lighting_0566_5,lighting,test,v2,two_sample,ok,first,outputs/final/lighting_0566_5/first/edited.png,2,0,2,1,78.975,
+lighting_0566_5,lighting,test,v2,editagentlite,ok,first,outputs/final/lighting_0566_5/first/edited.png,1,0,1,1,56.0,unsupported_repair

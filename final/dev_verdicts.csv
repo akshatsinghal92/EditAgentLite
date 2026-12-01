@@ -1,0 +1,11 @@
+task_id,instruction,human_pass,note
+removal_0808_1,Remove the green train from the image.,0,"Claude for Akshat: train gone but nearby people removed and scene reframed"
+removal_0686_2,Remove the table in the foreground.,0,"Claude for Akshat: table gone but whole image smoothed/painterly; child's face smeared"
+removal_0445_2,Remove the figurine sitting on top of the monitor.,0,"Claude for Akshat: figurine gone but red item on window sill also removed"
+removal_0683_0,Remove the zebra from the scene.,0,"Claude for Akshat: zebra gone but scene zoomed/reframed and smeared"
+removal_0548_0,Remove the external hard drive on the desk.,1,"Claude for Akshat: clean removal; rest preserved"
+lighting_1126_7,Brighten the image.,1,"Claude for Akshat: clearly brighter; acceptable"
+lighting_0202_7,Brighten the overall lighting.,1,"Claude for Akshat: modest but visible brightening"
+lighting_0983_4,Brighten the image.,1,"Claude for Akshat: clearly brighter; natural"
+lighting_0785_3,Increase the brightness of the overall image.,0,"Claude for Akshat: sky and highlights washed out"
+lighting_0762_5,Dim the overall lighting of the scene.,0,"Claude for Akshat: dimming barely noticeable"

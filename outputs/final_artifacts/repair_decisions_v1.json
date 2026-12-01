@@ -1,0 +1,92 @@
+{
+  "removal_0808_1": {
+    "task_id": "removal_0808_1",
+    "check_status": "ok",
+    "label": "pass",
+    "flagged": false,
+    "outcome": "stop_pass"
+  },
+  "removal_0686_2": {
+    "task_id": "removal_0686_2",
+    "check_status": "ok",
+    "label": "pass",
+    "flagged": false,
+    "outcome": "stop_pass"
+  },
+  "removal_0445_2": {
+    "task_id": "removal_0445_2",
+    "check_status": "ok",
+    "label": "pass",
+    "flagged": false,
+    "outcome": "stop_pass"
+  },
+  "removal_0683_0": {
+    "task_id": "removal_0683_0",
+    "check_status": "ok",
+    "label": "pass",
+    "flagged": false,
+    "outcome": "stop_pass"
+  },
+  "removal_0548_0": {
+    "task_id": "removal_0548_0",
+    "check_status": "ok",
+    "label": "pass",
+    "flagged": false,
+    "outcome": "stop_pass"
+  },
+  "lighting_1126_7": {
+    "task_id": "lighting_1126_7",
+    "check_status": "ok",
+    "label": "incomplete_edit",
+    "flagged": true,
+    "spec": {
+      "route": "tool",
+      "brightness_factor": 1.5
+    },
+    "reason": null,
+    "outcome": "repair"
+  },
+  "lighting_0202_7": {
+    "task_id": "lighting_0202_7",
+    "check_status": "ok",
+    "label": "incomplete_edit",
+    "flagged": true,
+    "spec": {
+      "route": "tool",
+      "brightness_factor": 1.5
+    },
+    "reason": null,
+    "outcome": "repair"
+  },
+  "lighting_0983_4": {
+    "task_id": "lighting_0983_4",
+    "check_status": "ok",
+    "label": "incomplete_edit",
+    "flagged": true,
+    "spec": {
+      "route": "tool",
+      "brightness_factor": 1.5
+    },
+    "reason": null,
+    "outcome": "repair"
+  },
+  "lighting_0785_3": {
+    "task_id": "lighting_0785_3",
+    "check_status": "ok",
+    "label": "pass",
+    "flagged": false,
+    "outcome": "stop_pass"
+  },
+  "lighting_0762_5": {
+    "task_id": "lighting_0762_5",
+    "check_status": "ok",
+    "label": "incomplete_edit",
+    "flagged": true,
+    "spec": {
+      "route": "tool",
+      "brightness_factor": 0.7
+    },
+    "reason": null,
+    "outcome": "repair"
+  }
+}

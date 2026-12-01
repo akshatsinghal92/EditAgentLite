@@ -76,7 +76,7 @@ The chair removal (C004) already has two agreeing failure votes, so at least 1 o
    - `repair`: one repair for every flagged task with a valid proposal
    - `compare`: Qwen compare for two-sample (first vs second) and for EditAgentLite (first vs repair)
    - `assemble`: writes `conditions.csv`, with one row per task × condition giving the selected image, logical edit count, Qwen call count and summed time
-5. **Prompts as files.** Store the check and compare prompts as `final/prompts/check_v1.txt` and `final/prompts/compare_v1.txt`, and log the prompt version with every call. Stage B may change only these files.
+5. **Prompts as files.** Store the check prompt, the two category repair rules and the compare prompt in one JSON file per version (`final/prompts/v1.json`). `final/prompts/ACTIVE` names the version in use, and every call logs it. Stage B may change only these files.
 6. **Smoke test.** Run the full pipeline on 2 development tasks (1 removal, 1 lighting) and confirm that every stage, log and output path exists. Delete those smoke outputs, or move them to `outputs/final_smoke/`, so that Stage B starts from empty output folders.
 7. **Push** the code, manifest, screening log, prompts v1, environment notes and a short "how to run" section at the end of this file. Never commit images, model weights or credentials.
 
@@ -88,7 +88,7 @@ The chair removal (C004) already has two agreeing failure votes, so at least 1 o
 
 1. Pull the Stage A commit and verify its hash. Do not change the manifest, the code, the seeds or the lighting factors. Only the prompt files may change, and only in step 3.
 2. **Dev run:** `final_run.py --split dev`, all stages, on the 10 development tasks.
-3. **Prompt tuning (dev only, at most 3 prompt versions).** Rate the 10 development first edits yourself as pass/fail and compare your verdicts with Qwen's labels. If Qwen's labels just follow the edit type, revise the check prompt. Examples: ask it to describe the visible difference before labelling; for removal, ask whether any part of the named object is still visible. Rerun only `check`, `repair` and `compare` on dev; the first edits never change. Stop after v3 or as soon as Qwen agrees with you on at least 7 of 10. Record each version and its dev agreement in `final/prompt_log.md`. Your dev verdicts are tuning notes and are **not** reported as results.
+3. **Prompt tuning (dev only, at most 3 prompt versions).** Look at `outputs/final_artifacts/contact_sheet_dev_v1.jpg`. Run `final_dev_agreement.py --template` and fill `final/dev_verdicts.csv` with your own pass/fail verdict on each development first edit. Then run `final_dev_agreement.py` to see how often Qwen agrees with you. If Qwen's labels just follow the edit type, write `final/prompts/v2.json`, set `ACTIVE` to `v2`, and rerun `--split dev --stage all`. Example changes: ask it to describe the visible difference before labelling; for removal, ask whether any part of the named object is still visible. First edits and second samples are shared and never rerun; Qwen records and repairs go under `<task>/<version>/`, so every version stays comparable. Stop after v3 or as soon as Qwen agrees with you on at least 7 of 10. Paste each version's agreement table into `final/prompt_log.md`. Your dev verdicts are tuning notes and are **not** reported as results.
 4. **Freeze:** commit the final prompt files and `prompt_log.md`. After this commit, nothing in the pipeline changes.
 5. **Test run:** `final_run.py --split test`, all stages, on the 30 test tasks in manifest order. For an execution error, allow one identical technical rerun, logged separately from repairs. If it fails again, mark the task `execution_failed`; never replace it with another task.
 6. **Freeze outputs:** write `outputs/final_artifacts/test_checksums.sha256` and a contact sheet, then upload `final_test_outputs.tar.gz` together with its sha256 to the shared store. Commit the JSONL logs and `conditions.csv`, which are small.
@@ -138,10 +138,12 @@ For each card, answer 1 (yes) or 0 (no):
 ## 5. Artifacts and handoff storage
 
 ```text
-final/manifest.csv, screening_log.csv, prompts/, prompt_log.md, environment.md   (Git)
-outputs/final/<task_id>/{first,second,repair}/edited.png + run.json        (not in Git)
-outputs/final_artifacts/*.jsonl, conditions.csv, ratings, results          (small files committed)
-shared store: final_test_outputs.tar.gz + .sha256, dev outputs tarball     (team Drive or GCS bucket)
+final/manifest.csv, screening_*.csv, prompts/, prompt_log.md, environment.md      (Git)
+outputs/final/<task_id>/{first,second}/edited.png + run.json                       (not in Git)
+outputs/final/<task_id>/<prompt_version>/{qwen/*.json, repair/edited.png}          (not in Git)
+outputs/final_artifacts/calls.jsonl, conditions_<split>_<version>.csv,
+    repair_decisions_<version>.json, checksums_*.sha256, contact_sheet_*.jpg       (small files committed)
+shared store: final_test_outputs.tar.gz + .sha256, dev outputs tarball             (team Drive or GCS bucket)
 ```
 
 Never commit model weights, dataset images, generated images or credentials. Every handoff names the Git commit hash and the tarball checksum.
@@ -174,9 +176,53 @@ If a stage slips, the next stage still starts on its day with whatever has been 
 | A rater cannot rate | The remaining two rate; disagreements count as "unresolved", shown separately. | Two-rater consensus and the number of unresolved candidates. |
 | A repair worsens an image | Keep both images; the compare step decides; both are rated. | Counted in the repair-hurt column. |
 
-## 8. How to run (Stage A fills this in)
+## 8. How to run
 
-_Exact commands, environment variables and the shared-store location go here before the Stage A handoff._
+The host, software versions and model revisions are recorded in [final/environment.md](final/environment.md).
+
+**Connect.** The VM is `editagentlite-final` (GCP project `cs771-513220`, zone `us-east1-c`). It is a Spot VM set to *stop* on preemption, so its disk survives.
+
+```bash
+gcloud compute instances start editagentlite-final --zone us-east1-c --project cs771-513220   # if stopped
+gcloud compute ssh editagentlite-final --zone us-east1-c --project cs771-513220
+cd ~/EditAgentLite
+```
+
+**Run.** Always launch with `nohup`, so a dropped SSH session does not kill the run. Every stage resumes safely after a preemption: run the same command again.
+
+```bash
+# Development run, all stages (Stage B step 2)
+nohup .venv-qwen/bin/python scripts/final_run.py --split dev --stage all > ~/dev.log 2>&1 < /dev/null &
+.venv-qwen/bin/python scripts/final_run.py --split dev --stage freeze      # dev contact sheet + checksums
+
+# Prompt tuning (Stage B step 3)
+.venv-qwen/bin/python scripts/final_dev_agreement.py --template            # then fill final/dev_verdicts.csv
+.venv-qwen/bin/python scripts/final_dev_agreement.py                       # agreement for each prompt version
+# new version: write final/prompts/v2.json, `echo v2 > final/prompts/ACTIVE`, rerun the dev command above
+
+# Test run after the prompt freeze commit (Stage B steps 5–6)
+nohup .venv-qwen/bin/python scripts/final_run.py --split test --stage all > ~/test.log 2>&1 < /dev/null &
+.venv-qwen/bin/python scripts/final_run.py --split test --stage freeze
+```
+
+**Stages.** `edits` → `check` → `repair` → `compare` → `assemble` (`all` runs these in order); `freeze` is separate.
+- BAGEL and Qwen each load once per stage in a worker process.
+- A failed job gets exactly one identical automatic rerun. A job that fails twice is left as `execution_failed` and is never replaced.
+- Existing images and records are never overwritten.
+
+**Outputs.**
+- `outputs/final_artifacts/calls.jsonl` has one row per model or tool call, with wall-clock `started_at`/`ended_at` timestamps, monotonic `elapsed_seconds`, `model_revision`, `prompt_version`, `peak_gpu_bytes`, `status` and `error`. Each worker logs its model load once, as a `stage: process` row.
+- `conditions_<split>_<version>.csv` gives the selected image, edit actions, BAGEL/tool/Qwen calls and seconds for each task × condition.
+
+**Off-GPU test.** `EDITAGENTLITE_FAKE_MODELS=1` swaps BAGEL for a blur and Qwen for fixed answers, so the plumbing can be tested on a laptop. It refuses to run unless the output `--name` contains `fake`. Fake results are never real data.
+
+**Copy results off the VM** after each stage (run on your laptop):
+
+```bash
+gcloud compute ssh editagentlite-final --zone us-east1-c --project cs771-513220 \
+  --command 'cd ~/EditAgentLite && tar czf ~/final_outputs.tgz outputs/final outputs/final_artifacts && sha256sum ~/final_outputs.tgz'
+gcloud compute scp editagentlite-final:~/final_outputs.tgz . --zone us-east1-c --project cs771-513220
+```
 
 ## Sources
 

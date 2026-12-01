@@ -1,0 +1,21 @@
+{
+  "removal_0808_1": {
+    "task_id": "removal_0808_1",
+    "check_status": "ok",
+    "label": "pass",
+    "flagged": false,
+    "outcome": "stop_pass"
+  },
+  "lighting_1126_7": {
+    "task_id": "lighting_1126_7",
+    "check_status": "ok",
+    "label": "incomplete_edit",
+    "flagged": true,
+    "spec": {
+      "route": "tool",
+      "brightness_factor": 1.5
+    },
+    "reason": null,
+    "outcome": "repair"
+  }
+}

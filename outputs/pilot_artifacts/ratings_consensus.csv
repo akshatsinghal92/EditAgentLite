@@ -1,0 +1,11 @@
+case_id,task_id,stage,candidate_path,requested_change,preservation,usability,full_success
+C001,removal_0088_0,first,outputs/pilot/removal_0088_0/bagel/first/edited.png,1,1,1,1
+C002,lighting_0309_5,first,outputs/pilot/lighting_0309_5/tool/first/edited.png,0,0,1,0
+C003,removal_0204_1,first,outputs/pilot/removal_0204_1/bagel/first/edited.png,1,0,1,0
+C004,removal_0607_1,first,outputs/pilot/removal_0607_1/bagel/first/edited.png,0,0,1,0
+C005,lighting_0627_1,first,outputs/pilot/lighting_0627_1/tool/first/edited.png,1,1,1,1
+C006,lighting_0093_0,first,outputs/pilot/lighting_0093_0/tool/first/edited.png,0,1,1,0
+C007,lighting_0309_5,repair,outputs/pilot/lighting_0309_5/tool/repair/edited.png,0,1,1,0
+C008,lighting_0675_3,first,outputs/pilot/lighting_0675_3/tool/first/edited.png,1,1,1,1
+C009,lighting_0093_0,repair,outputs/pilot/lighting_0093_0/tool/repair/edited.png,1,1,1,1
+C010,removal_0095_1,first,outputs/pilot/removal_0095_1/bagel/first/edited.png,1,1,1,1

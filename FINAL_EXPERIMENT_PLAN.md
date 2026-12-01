@@ -4,6 +4,21 @@
 **Starts:** Day 1 is the day Stage A begins. Write the real dates into the table in Section 6 before starting.
 **Purpose:** Answer the README research question on a frozen 40-task set. With at most two editing actions, does failure-specific repair beat one-shot editing and two independent attempts, while using fewer than two actions on average?
 
+## Status and reassignment (updated 2026-12-01)
+
+Akshat finished **both Stage A and Stage B**: PRs #5 and #6. Stage B was run by Claude from Akshat's account; see `final/stage_b_record.md`. The remaining work is reassigned so that it still runs as one person after another:
+
+| Stage | Owner | Status |
+| --- | --- | --- |
+| 0: midterm third rating | **Ashvin** | open |
+| A: environment, tasks, pipeline | Akshat | ✅ done |
+| B: dev tuning, prompt freeze, test run | Akshat (originally Ashvin) | ✅ done; prompt v2 frozen, 30/30 test tasks, outputs on the shared drive |
+| C1: rating window, consolidation, analysis, figures, results section | **Ashvin** (everyone rates) | open; the rating packet is built |
+| C2: report draft | **Shubhangi** | starts from Ashvin's C1 package |
+| D: review, demo, submit | everyone (demo: Shubhangi) | open |
+
+Shared drive: https://drive.google.com/drive/folders/1o3Nx9yBoqheQLsNDmtq3IFJe0s_BiIkg?usp=sharing. Ashvin's step-by-step handoff is `final/HANDOFF_ASHVIN.md`.
+
 This runbook replaces the midterm pilot protocol for the final project. The pilot's outputs and ratings remain a separate, earlier result and are never mixed into the final counts.
 
 ## 1. What the pilot taught us, and what changes
@@ -49,7 +64,7 @@ In both `compare` calls, the two images are shown in an order set by a seeded co
 
 Each stage is owned by one person and starts only from the previous stage's frozen handoff package. After a handoff, the earlier owner does not change anything. If something is broken, the next owner logs it and works around it within the fallback rules (Section 7) rather than sending it back. The only step that involves other people is the independent rating window in Stage C, where each person rates alone and no coordination is needed.
 
-### Stage 0: close the midterm (anytime; owner = whichever member was neither rater 1 nor rater 2)
+### Stage 0: close the midterm (anytime; owner = Ashvin, the member who was neither rater 1 nor rater 2)
 
 This stage is independent of the final experiment and can run in parallel with Stage A.
 
@@ -80,9 +95,9 @@ The chair removal (C004) already has two agreeing failure votes, so at least 1 o
 6. **Smoke test.** Run the full pipeline on 2 development tasks (1 removal, 1 lighting) and confirm that every stage, log and output path exists. Delete those smoke outputs, or move them to `outputs/final_smoke/`, so that Stage B starts from empty output folders.
 7. **Push** the code, manifest, screening log, prompts v1, environment notes and a short "how to run" section at the end of this file. Never commit images, model weights or credentials.
 
-**Exit gate (handoff package A):** the commit hash, the frozen manifest, the GPU host (running or stopped) plus its backup, the exact commands, and a passing 2-task smoke log. Ashvin owns everything from here on.
+**Exit gate (handoff package A):** the commit hash, the frozen manifest, the GPU host (running or stopped) plus its backup, the exact commands, and a passing 2-task smoke log. *(Done: PR #5. Akshat also took Stage B; see the status table at the top.)*
 
-### Stage B: Ashvin — development tuning, prompt freeze, test experiment (Days 5–8)
+### Stage B: Akshat (reassigned from Ashvin; done) — development tuning, prompt freeze, test experiment (Days 5–8)
 
 **Goal:** frozen test outputs for all three conditions on the 30 test tasks.
 
@@ -94,14 +109,16 @@ The chair removal (C004) already has two agreeing failure votes, so at least 1 o
 6. **Freeze outputs:** write `outputs/final_artifacts/test_checksums.sha256` and a contact sheet, then upload `final_test_outputs.tar.gz` together with its sha256 to the shared store. Commit the JSONL logs and `conditions.csv`, which are small.
 7. Stop the GPU host. Delete it once the upload's checksum has been verified.
 
-**Exit gate (handoff package B):** for every test task, either all its condition outputs or explicit failure rows, plus `conditions.csv`, all logs, the tarball and checksums. Shubhangi does not need the GPU from this point on.
+**Exit gate (handoff package B):** for every test task, either all its condition outputs or explicit failure rows, plus `conditions.csv`, all logs, the tarball and checksums. Nobody needs the GPU from this point on. *(Done: PR #6, `final/stage_b_record.md`.)*
 
-### Stage C: Shubhangi — blind ratings, analysis, report draft (Days 9–12)
+### Stage C: Ashvin (C1: steps 2–5) then Shubhangi (C2: step 6) — blind ratings, analysis, report draft (Days 9–12)
+
+Step 1 was done in Stage B (`scripts/prepare_final_ratings.py`: 71 cards; the key is `rating_key_PRIVATE.csv`, held by Akshat).
 
 **Goal:** every number in the final report can be recomputed from the frozen logs and ratings.
 
 1. **Rating packet.** Collect the **unique** candidate images for the test tasks: every first edit, every second sample and every repair (at most 90). Make blind cards showing the source, the instruction and one candidate, with no condition, stage or seed shown. Make one form per rater, each in its own seeded random order. Keep `final_rating_key.csv` private.
-2. **Rating window (all three, independently).** Each member fills in their own form for every card, following the rubric in Section 4, without discussing it and without opening the key. Expect about 1–1.5 hours per person. Each form is returned to Shubhangi as-is; no edits after submission.
+2. **Rating window (all three, independently).** Each member fills in their own form for every card, following the rubric in Section 4, without discussing it and without opening the key. Expect about 1–1.5 hours per person. Each form is returned to Ashvin as-is; no edits after submission.
 3. **Consolidate.** Majority of 3 per component; full success = all three components. Keep every individual vote in `final_ratings.csv`, and report the agreement rate between raters.
 4. **Analysis** (`scripts/analyze_final.py` writes `results_final.json` and tables):
    - **Primary:** full-success count per condition, by edit type and overall, out of 30 (15 + 15), with execution failures shown separately.
@@ -114,15 +131,18 @@ The chair removal (C004) already has two agreeing failure votes, so at least 1 o
 5. **Figures:** the results table, a quality-vs-actions plot, and a gallery of 4–6 cases (success, repair helped, repair hurt, Qwen false acceptance).
 6. **Draft the final report** in the required course format: method, setup, results, limitations (including that raters were not blind to having run the pipeline), and next steps.
 
-**Exit gate (handoff package C):** the frozen ratings, `results_final.json`, figures, and a complete draft report.
+**Exit gate C1 (Ashvin → Shubhangi):** three frozen rating forms, `final_ratings.csv`, `results_final.json`, `results_tables.md`, both figures, the case gallery and a written results section, uploaded to the shared drive and committed (small files).
+
+**Exit gate C2 (Shubhangi → team):** a complete draft report.
 
 ### Stage D: whole team — review and submit (Days 13–14)
 
 Each member reads the draft independently and checks the claims they are closest to:
 
 - **Akshat:** setup and cost numbers
-- **Ashvin:** the run log and execution failures
-- **Shubhangi:** ratings and analysis
+- **Akshat:** the run log, execution and parse failures
+- **Ashvin:** ratings and analysis
+- **Shubhangi:** the report as a whole
 
 Fix the wording, build the demo (one task showing first edit → Qwen diagnosis → repair → final pick), and check page limits, citations, authors and figure legibility. Submit.
 
@@ -154,8 +174,8 @@ Never commit model weights, dataset images, generated images or credentials. Eve
 | --- | --- | --- | --- |
 | Anytime | Non-rater | Midterm third rating and updated pilot report | |
 | Days 1–4 | Akshat | Environment, frozen 40-task manifest, full pipeline, 2-task smoke test | |
-| Days 5–8 | Ashvin | Dev run, frozen prompts, 30-task test outputs for 3 conditions | |
-| Days 9–12 | Shubhangi (+ everyone rates alone in the rating window) | Ratings, analysis, figures, report draft | |
+| Days 5–8 | Akshat (done) | Dev run, frozen prompts, 30-task test outputs for 3 conditions | |
+| Days 9–12 | Ashvin: C1 ratings, analysis, figures (everyone rates alone); then Shubhangi: C2 report draft | Ratings, analysis, figures, results section; report draft | |
 | Days 13–14 | Whole team | Review, demo, submission | |
 
 If a stage slips, the next stage still starts on its day with whatever has been frozen. Shrink the scope by the fallback rules below and never take time from Stage D.

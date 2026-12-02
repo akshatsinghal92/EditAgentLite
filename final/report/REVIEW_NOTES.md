@@ -27,7 +27,7 @@
 
 | Who | Item |
 | --- | --- |
-| **Everyone** | **Course format and page limit.** The midterm used the official CVPR camera-ready template. `cvpr.sty` was not available offline, so `report.tex` approximates its geometry (two columns, 10 pt Times, 6.875 × 8.875 in). Move the body into the official template on Overleaf and check the final page limit. If it is tighter than ~5 pages, the easiest cuts are the Demo paragraph, the rater-agreement table (keep one sentence) and Figure 3 (the cost chart duplicates Table 1). |
+| **Everyone** | **Course format, PDF rebuild, and page limit.** The midterm used the official CVPR camera-ready template. `cvpr.sty` was not available offline, so `report.tex` approximates its geometry (two columns, 10 pt Times, 6.875 × 8.875 in). After fixing the Stage B/dev-verdict attribution and the `12` flagged vs. `11` repaired phrasing in `report.tex`, `report.pdf` was not rebuilt locally because `pdflatex` was unavailable—rebuild it when moving the body into the official template on Overleaf and check the final page limit. If it is tighter than ~5 pages, the easiest cuts are the Demo paragraph, the rater-agreement table (keep one sentence) and Figure 3 (the cost chart duplicates Table 1). |
 | Everyone | **Authorship and affiliation.** Check the author line, the "University of Wisconsin–Madison" affiliation (inferred from a `wisc.edu` commit email) and the Contributions paragraph. |
 | Akshat | Setup and cost: Section 3 and Table 1. The report gives no dollar cost. If the course wants one, take it from the GCP billing page (the plan's Section 7 says not to estimate it). |
 | Akshat | Run log, execution and parse failures: the Reliability paragraph and the Deviations bullet. |

@@ -15,3 +15,6 @@ outputs/
 checkpoints/
 *.safetensors
 *.ckpt
+
+# Private rating answer keys: never commit, even with git add -f
+rating_key_PRIVATE.csv

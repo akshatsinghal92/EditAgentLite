@@ -1,18 +1,18 @@
 # EditAgentLite
 
-**Does a small "check, then repair once" agent make image editing better under a tight budget?**
+**Can a small vision–language model make image editing better by checking an edit and repairing it once, within a budget of two editing actions?**
 
-EditAgentLite is a three-person course project on budget-aware, feedback-driven image editing. A small vision–language model (Qwen3-VL-4B-Thinking) checks a first edit. If it finds a problem, it names the failure and makes **one** targeted repair, then picks the better image. We compared this loop with one-shot editing and with two independent samples on a frozen, pre-registered set of tasks, and three people rated the outputs blind.
+EditAgentLite is a three-person course project. A small judge model looks at a first edit, names what went wrong, and makes one targeted repair. We tested this "check, then repair once" loop against one-shot editing and against simply sampling twice. We used a frozen, pre-registered set of tasks, and three people rated every output blind.
 
-**Result in one line:** on 30 held-out tasks the loop did **not** beat one-shot. Full successes were 7/30 for one-shot, 6/30 for two-sample and 6/30 for EditAgentLite. No repair turned a failed edit into a success. Most of the failure comes from the judge and from the editor, not from the loop's structure. Details below.
+**Answer: not with today's small models.** On 30 held-out tasks, full successes were **7/30 for one-shot, 6/30 for two-sample and 6/30 for EditAgentLite**, and no repair turned a failed edit into a success. The loop did what it was designed to do on several tasks. Its results were limited by an unreliable judge and by an editor that changes the whole image. The sections below follow the project from motivation to conclusion.
 
 | | |
 | --- | --- |
 | 📄 Report | [`final/report/report.pdf`](final/report/report.pdf) |
-| 📊 Results | [`final/results_section.md`](final/results_section.md), [`outputs/final_artifacts/results_final.json`](outputs/final_artifacts/results_final.json) |
-| 🎬 Demo | [`final/demo/demo.html`](final/demo/demo.html), a single self-contained page; open it in a browser |
-| 🧪 Protocol | [`FINAL_EXPERIMENT_PLAN.md`](FINAL_EXPERIMENT_PLAN.md), the pre-registered runbook |
-| 🧾 Run record | [`final/stage_b_record.md`](final/stage_b_record.md), [`final/prompt_log.md`](final/prompt_log.md), [`final/environment.md`](final/environment.md) |
+| 📊 Full results | [`final/results_section.md`](final/results_section.md), [`results_final.json`](outputs/final_artifacts/results_final.json) |
+| 🎬 Demo | [`final/demo/demo.html`](final/demo/demo.html) (self-contained; open it in a browser) |
+| 🧪 Pre-registered protocol | [`FINAL_EXPERIMENT_PLAN.md`](FINAL_EXPERIMENT_PLAN.md) |
+| 🧾 Run records | [`final/stage_b_record.md`](final/stage_b_record.md), [`final/prompt_log.md`](final/prompt_log.md), [`final/environment.md`](final/environment.md) |
 | 🔬 Midterm pilot | [`RESULTS_REPORT.md`](RESULTS_REPORT.md) |
 
 **Team:** Akshat Singhal, Ashvin Sehgal, Shubhangi Katariyar
@@ -21,83 +21,82 @@ EditAgentLite is a three-person course project on budget-aware, feedback-driven 
 
 ## 1. Motivation
 
-Instruction-based image editors often get most of a request right and something else wrong: the object is removed but the background shifts, or the lighting changes too much. Agentic editors such as [EditAgent](https://arxiv.org/abs/2610.39664) address this with tool routing, verification and retries, at the cost of many model calls per image.
+Instruction-based image editors are good at the *main* part of a request and unreliable about everything else. Ask one to remove a bottle from a counter, and it usually does. But it may also remove the can next to it, smooth the countertop, or shift the framing. Ask it to brighten a photo, and it may overdo it until the sky turns white.
 
-We study the cheap end of that spectrum:
+Recent **agentic editors** such as [EditAgent](https://arxiv.org/abs/2610.39664) handle this the way a person would. They look at the result, decide what's wrong, and try again, often routing to different tools and ranking many candidates with a vision–language model (VLM). This works, but it costs many model calls per image.
 
-> **With at most two editing actions, does failure-specific repair improve edit success over a single edit and over two independent edits, while using fewer than two actions on average?**
+We wanted to know whether the core idea still pays off **when it is made as cheap as possible**: one small judge, one first edit and at most one repair. If a 4-billion-parameter VLM can spot what went wrong and fix it with a single targeted retry, agentic editing becomes affordable on one modest GPU.
 
-The fair baseline at the same budget is to **sample twice and let the same VLM pick**. Any gain from EditAgentLite therefore has to come from the *diagnosis and targeted repair*, not just from having a second candidate.
+## 2. Problem
 
-This is a small course study on a 40-task subset. It is not a reproduction of EditAgent or an official Complex-Edit benchmark score.
+> **With at most two editing actions per task, does failure-specific repair improve edit success over (a) a single edit and (b) two independent edits, while using fewer than two actions on average?**
 
-## 2. What we built
+Two things make this a fair test rather than a demo:
+
+- **The baseline gets the same budget.** The obvious alternative to "check and repair" is "sample twice and let the same VLM pick". If EditAgentLite wins, the gain must come from the *diagnosis and targeted repair*, not just from having a second image to choose from.
+- **Success is judged by people, not by the agent.** A VLM grading its own pipeline is circular. Every output is rated blind by three humans on three questions:
+  - Was the requested change done?
+  - Was everything else preserved?
+  - Is the result usable as-is?
+
+  A **full success** needs all three.
+
+We studied two common edit types that stress different parts of the system:
+- **Object removal**, which needs a learned generative editor.
+- **Global lighting changes**, which a cheap deterministic tool can do but where the right *amount* matters.
+
+## 3. Proposed solution: EditAgentLite
 
 ```mermaid
 flowchart LR
     S[Source image + instruction] --> E1[First edit]
     E1 --> C{Qwen check}
-    C -- pass --> O1[Output first edit]
-    C -- "failure label + repair proposal" --> R[One repair from the source]
+    C -- pass --> O1[Output first edit<br/>1 action]
+    C -- "failure label +<br/>repair proposal" --> R[One repair,<br/>from the source]
     R --> P{Qwen compare<br/>first vs repair}
-    P --> O2[Output the better one]
+    P --> O2[Output the better one<br/>2 actions]
 ```
 
-| Component | Choice |
-| --- | --- |
-| Tasks | [Complex-Edit](https://huggingface.co/datasets/UCSC-VLAA/Complex-Edit) real-image test split, atomic instructions: **object removal** and **global lighting** |
-| Learned editor (removal) | [BAGEL-7B-MoT](https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT), NF4, 30 timesteps, fixed settings |
-| Cheap tool (lighting) | Pillow brightness. First edit ×1.25 for brighten, ×0.80 for dim |
-| Judge / controller | [Qwen3-VL-4B-Thinking](https://huggingface.co/Qwen/Qwen3-VL-4B-Thinking), bf16, greedy decoding. Two jobs: **check** (label + repair proposal) and **compare** (pick the better of two) |
-| Failure labels | `incomplete_edit`, `wrong_target`, `unwanted_change`, `wrong_strength`, `artifact`, `uncertain` |
-| Repairs | Removal: BAGEL with Qwen's rewritten instruction. Lighting: the tool with Qwen's new brightness factor (validated: right direction, 0.5–2.0, different from the first) |
-| Hardware | One NVIDIA L4 (24 GB) on a GCP `g2-standard-8` Spot VM |
+1. **First edit.** Removal goes to **BAGEL-7B-MoT**, a learned editor (NF4, 30 timesteps, fixed settings). Lighting goes to a **Pillow brightness tool** (×1.25 to brighten, ×0.80 to dim).
+2. **Check.** **Qwen3-VL-4B-Thinking** compares the source and the edit. It returns `pass`, or one of the failure labels `incomplete_edit`, `wrong_target`, `unwanted_change`, `wrong_strength`, `artifact` or `uncertain`, together with a repair proposal.
+3. **Stop early.** If the check passes, the task ends after **one** action. This is where EditAgentLite saves cost compared with two-sample.
+4. **One targeted repair,** always from the original source, never stacked on a bad edit:
+   - **Removal:** BAGEL runs again with Qwen's **rewritten instruction**, for example "remove the hand soap bottle, keep the blue can and all other objects".
+   - **Lighting:** the tool runs again with Qwen's **new brightness factor**. The factor is validated: it must point the right way, be between 0.5 and 2.0, and differ from the first factor.
+5. **Pick.** Qwen compares the first edit with the repair and returns the better one. The order in which the two images are shown is set by a seeded coin flip, so the position can't bias the choice.
 
-### The three conditions (same tasks, shared first edit)
+**Controlled design choices.** The repair and the two-sample baseline's second sample use the *same* BAGEL seed (2027). On removal, the only difference between them is Qwen's rewritten instruction, so any gain can be credited to the diagnosis. Every model call is logged with its model revision, prompt version, timing, GPU memory and status.
 
-| Condition | What happens | Edit actions |
-| --- | --- | --- |
-| **One-shot** | First edit is the output | 1 |
-| **Two-sample** | First edit + an independent second sample (BAGEL seed 2027; lighting ×1.45 or ×0.65) → Qwen compare picks one | 2 |
-| **EditAgentLite** | First edit → Qwen check → stop if `pass`, otherwise one repair → Qwen compare (first vs repair) | 1 or 2 |
+## 4. How we tested it
 
-For removal, the repair and the second sample share BAGEL seed 2027. The only difference between them is Qwen's rewritten instruction, so any gain is attributable to the diagnosis. In both compare calls, the order of the two images is set by a seeded coin flip.
+### 4.1 Midterm pilot (8 tasks): what it taught us
 
-## 3. Experiments
+The pilot ([`RESULTS_REPORT.md`](RESULTS_REPORT.md)) connected the models end to end on one L4 GPU. Half of the 8 first edits were full successes, and one of the two repairs fixed a lighting edit:
 
-### 3.1 Midterm pilot (8 tasks): what we learned
+<p align="center"><img src="outputs/pilot_artifacts/representative.png" width="85%" alt="Pilot: lighting_0093_0 source, first edit and repair"><br><em>Pilot: a brightness repair that turned a failed first edit into a full success (<code>lighting_0093_0</code>).</em></p>
 
-The pilot ([`RESULTS_REPORT.md`](RESULTS_REPORT.md)) connected the models end to end on one L4. It showed that Qwen's check, as first prompted, **just followed the edit type**: it passed all 4 removals and flagged all 4 lighting edits, and matched the human verdict on only 4/8. 4/8 first edits were full successes, and one of the two repairs fixed a lighting edit.
-
-<p align="center"><img src="outputs/pilot_artifacts/representative.png" width="85%" alt="Pilot example: lighting_0093_0 source, first edit and repair"><br><em>Pilot: a lighting repair that turned a failed first edit into a full success (<code>lighting_0093_0</code>).</em></p>
-
-These lessons shaped the final protocol:
+But the judge was the weak link. Qwen's labels **just followed the edit type**: it passed all 4 removals and flagged all 4 lighting edits, and it matched the human verdict on only 4 of 8. Eight tasks also can't support a comparison. The final experiment was designed to fix both problems:
 - a larger frozen task set
-- three conditions at the same budget
-- prompt tuning on a separate dev split only
-- blind ratings by all three team members
+- a same-budget baseline
+- prompt tuning on separate development tasks
+- blind three-rater evaluation
 
-### 3.2 Final experiment (pre-registered)
+### 4.2 Final experiment (pre-registered)
 
-Everything below was frozen in [`FINAL_EXPERIMENT_PLAN.md`](FINAL_EXPERIMENT_PLAN.md) before any model output existed.
+The whole protocol was frozen in [`FINAL_EXPERIMENT_PLAN.md`](FINAL_EXPERIMENT_PLAN.md) before any model output existed.
 
-1. **Task freeze:** 40 tasks, 20 removal and 20 lighting, sampled with seed 2026 and screened on the source images only: 61 screened by eye, 21 rejected, 8 pilot images excluded. Split: 5 + 5 dev and 15 + 15 test. See [`final/manifest.csv`](final/manifest.csv) and [`final/screening_log.csv`](final/screening_log.csv).
-2. **Pipeline:** persistent BAGEL and Qwen workers, and resumable stages (`edits → check → repair → compare → assemble → freeze`). Every call is logged with its model revision, prompt version, timing, GPU memory and status ([`scripts/final_run.py`](scripts/final_run.py)).
-3. **Prompt tuning on the 10 dev tasks only** (at most 3 versions, target 7/10 agreement with reference verdicts):
+| Step | What we did |
+| --- | --- |
+| **Tasks** | 40 atomic instructions from [Complex-Edit](https://huggingface.co/datasets/UCSC-VLAA/Complex-Edit) (real-image test split): 20 removal and 20 lighting. Sampled with seed 2026 and screened on source images only: 61 screened, 21 rejected, the 8 pilot images excluded. Split 5 + 5 **dev** and 15 + 15 **test**. See [`final/manifest.csv`](final/manifest.csv). |
+| **Conditions** | The same 30 test tasks, with a shared first edit. **One-shot** outputs the first edit. **Two-sample** adds an independent second sample (BAGEL seed 2027; lighting ×1.45 or ×0.65) and lets Qwen compare pick one. **EditAgentLite** runs the loop above. |
+| **Prompt tuning** | On the 10 dev tasks only, up to 3 prompt versions, with a target of 7/10 agreement with reference verdicts. **v1: 2/10**, the pilot's bias again. **v2: 5/10**, after adding explicit checks for collateral changes, a brightness threshold and a fixed compare procedure. The target was missed, and v2 was frozen as the better version, as the plan's fallback allows ([`final/prompt_log.md`](final/prompt_log.md)). |
+| **Test run** | The 30 test tasks were run once with v2 on one NVIDIA L4 (GCP Spot VM), with no execution failures. 90 condition outputs came to **71 unique images**: 30 first edits, 30 second samples and 11 repairs. |
+| **Blind rating** | All three team members rated all 71 images independently, on shuffled cards showing the source, the instruction and one candidate, with no condition shown. Each component is the majority of 3 votes. **Full success** = all three components yes. |
+| **Analysis** | [`scripts/analyze_final.py`](scripts/analyze_final.py) computes every number from the frozen logs and forms. The headline numbers were recomputed independently from the raw votes and match. |
 
-   | Prompt | Dev agreement | Note |
-   | --- | --- | --- |
-   | v1 | 2/10 | Passed every removal, called most lighting edits too weak (the pilot's bias again) |
-   | **v2 (frozen)** | **5/10** | Explicit checks for collateral changes, a brightness threshold, a fixed compare procedure; 3/10 checks unparseable |
+## 5. Results
 
-   The 7/10 target was **not** met. Per the plan's fallback, the best version was frozen. See [`final/prompt_log.md`](final/prompt_log.md).
-4. **Test run:** the 30 test tasks were run once with v2, under all three conditions. The run had no execution failures. It made 90 condition outputs, of which **71 are unique images** (30 first edits, 30 second samples, 11 repairs).
-5. **Blind human rating:** all three team members rated all 71 images independently, on shuffled cards showing the source, the instruction and one candidate, with no condition shown. Each image got three yes/no answers: **requested change** done, rest of the image **preserved**, result **usable**. Each answer takes the majority of 3 votes. **Full success** = all three are yes.
-6. **Analysis:** [`scripts/analyze_final.py`](scripts/analyze_final.py) produces every reported number from the frozen logs and the forms. The headline numbers were also recomputed independently from the raw votes, and they match.
-
-## 4. Results
-
-### Main result: no condition is better
+### 5.1 Headline: the loop did not beat one-shot
 
 | Condition | Removal | Lighting | **All** | Edit actions / task | Qwen calls / task | Seconds / task |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -107,57 +106,73 @@ Everything below was frozen in [`FINAL_EXPERIMENT_PLAN.md`](FINAL_EXPERIMENT_PLA
 
 <p align="center">
   <img src="final/report/figures/fig_success_by_condition.png" width="48%" alt="Full successes by condition and edit type">
-  <img src="final/report/figures/fig_quality_cost.png" width="48%" alt="Full successes vs mean editing actions">
+  <img src="final/report/figures/fig_quality_cost.png" width="48%" alt="Full successes versus mean editing actions">
 </p>
 
-- **Paired per task:** against one-shot, EditAgentLite won 1, tied 28 and lost 1. Against two-sample it won 2, tied 27 and lost 1.
-- **Oracle bound:** if a perfect selector picked between the first edit and the second sample, two-sample would score 7/30, the same as one-shot. The second sample never rescued a failed first edit.
-- **Cost:** EditAgentLite used fewer edit actions than two-sample (1.37 vs 2.00), but both took about 6× the wall-clock time of one-shot, mostly in Qwen calls.
+- **Quality:** 7, 6 and 6 out of 30. Per task, EditAgentLite won 1, tied 28 and lost 1 against one-shot. Against two-sample it won 2, tied 27 and lost 1.
+- **Cost:** EditAgentLite **met its budget goal**: 1.37 actions per task against 2.00 for two-sample. It used one action on 19 of the 30 tasks: Qwen passed 12, and on the other 7 the check was unreadable or the repair proposal invalid, so the first edit stood. Both two-action methods took about **6×** one-shot's wall-clock time, almost all of it in Qwen calls (about 6,700 s of the test run, against about 1,000 s of extra editing).
+- **No headroom from sampling:** a perfect selector picking between the first edit and the second sample would also reach only 7/30. The second sample never rescued a failed first edit.
 
-### Why it failed: the components tell the story
+### 5.2 Where it worked: the best results
 
-- **Removal failed on preservation, every time.** Every removal image, in every condition, did remove the object. None preserved the rest of the scene, because BAGEL regenerates the whole frame and returns it smoothed, shifted, or with other objects changed. When no candidate is a success, no check or selection step can find one.
-- **Lighting succeeded or failed on usability alone.** Every lighting image did the change and preserved the scene. Success depended only on whether the brightness level looked usable.
-- **The judge was weak.** On the 24 first-edit checks that could be read, Qwen agreed with the humans on 9:
+All 13 full successes were lighting edits, covering 7 of the 15 lighting tasks. These four cases show the loop at its best, and the best removal attempt.
 
-  | Qwen check vs humans (first edits) | True accept | False accept | True reject | False reject | Unparseable |
-  | --- | ---: | ---: | ---: | ---: | ---: |
-  | Removal | 0 | 4 | 5 | 0 | 6 |
-  | Lighting | 2 | 6 | 2 | 5 | 0 |
+<p align="center"><img src="final/report/figures/fig_best_results.png" width="95%" alt="Best results: early stop, kept the good first edit, successful repair, best removal attempt"></p>
 
-  False rejections send good edits into repair, which is where the one loss to one-shot came from. False acceptances stop on bad edits.
-- **Repair didn't help:** 11 repairs ran, from 12 flagged tasks. **0/11 turned a failure into a success, and 2/11 made a successful lighting edit worse.**
-- **Reliability:** Qwen3-VL-4B-Thinking sometimes looped in its reasoning until it ran out of tokens. 6/30 checks (all removal) and 8/41 compares were unparseable even after a retry with twice the token budget. By the frozen rule, the first edit stood, so EditAgentLite behaved like one-shot on 6 of 15 removal tasks.
-
-### Examples
-
-Verdicts are the majority of 3 blind raters, written as requested change / preservation / usability (1 = yes). SUCCESS means all three.
-
-<p align="center"><img src="final/report/figures/fig_case_gallery.png" width="95%" alt="Case gallery: success, repair hurt, Qwen false acceptance, Qwen false rejection, repair improved usability only"></p>
-
-| Row | What it shows |
+| Row | Why it matters |
 | --- | --- |
-| (a) `lighting_0537_0` | A clean success. Qwen passed it and humans agreed. |
-| (b) `lighting_0177_3` | **Repair hurt.** A successful first edit was flagged `incomplete_edit`, and the repair over-brightened it and was selected. This is EditAgentLite's one loss to one-shot. |
-| (c) `removal_0314_0` | **Qwen false acceptance.** The partition is gone in both samples, but the scene isn't preserved. |
-| (d) `lighting_1447_0` | **Qwen false rejection.** A good edit was flagged; the repair was also good, so the outcome is unchanged and only the cost went up. |
-| (e) `removal_0249_3` | The loop working as designed: Qwen diagnosed `artifact` and the repair removed the smearing (usability 0 → 1). It is still a failure, because BAGEL changed the scene. |
+| **(a)** `lighting_0001_6` | **The cheap path working as intended.** Qwen correctly passed a good first edit, so EditAgentLite stopped after one action. The stronger second sample was rated unusable (1/1/0), so a second action would have bought nothing. |
+| **(b)** `lighting_0273_1` | **EditAgentLite beat two-sample.** Both methods had the same good first edit. Two-sample's compare picked the brighter second sample, which raters marked unusable. EditAgentLite repaired, compared, and **kept the good first edit**. This is one of its two wins over two-sample. |
+| **(c)** `lighting_0096_4` | **A repair that held up.** Qwen asked for a brighter edit (×1.5), and the repair was still rated a full success (2 of 3 raters on usability). Here the extra action was harmless but unnecessary. |
+| **(d)** `removal_1392_2` | **The best any method did on removal.** The soap bottle is gone and the image is clean (usability 1), but BAGEL also removed the blue can and the purple item. Qwen spotted this (`unwanted_change`) and asked BAGEL to "keep the blue can and all other objects". The repair (1/0/0) did no better. |
 
-### Demo: one task through the loop
-
-[`final/demo/demo.html`](final/demo/demo.html) steps through `removal_0249_3`, row (e) above. The task: *"Remove the human figure present near the animals."*
+The demo ([`final/demo/demo.html`](final/demo/demo.html)) steps through the loop's clearest diagnosis. The task is `removal_0249_3`, *"Remove the human figure present near the animals."*
 
 <table align="center">
 <tr>
-<td align="center"><img src="final/demo/panels/source.png" width="260" alt="Source"><br><b>Source</b></td>
-<td align="center"><img src="final/demo/panels/first.png" width="260" alt="First edit"><br><b>First edit</b> (BAGEL, 50.7 s)<br>Qwen: <code>artifact</code>, "blurring and smoothing in the background and dirt path"</td>
-<td align="center"><img src="final/demo/panels/repair.png" width="260" alt="Repair"><br><b>Repair</b> (rewritten instruction, 49.3 s)<br>Qwen compare picks the repair</td>
+<td align="center"><img src="final/demo/panels/source.png" width="250" alt="Source"><br><b>Source</b></td>
+<td align="center"><img src="final/demo/panels/first.png" width="250" alt="First edit"><br><b>First edit</b> (BAGEL, 50.7 s)<br>Qwen: <code>artifact</code>, "blurring and smoothing in the background and dirt path"</td>
+<td align="center"><img src="final/demo/panels/repair.png" width="250" alt="Repair"><br><b>Repair</b> (rewritten instruction, 49.3 s)<br>Qwen compare picks it</td>
 </tr>
 </table>
 
-Raters agreed the repair is more usable, but no rater found the scene preserved. It is the best case the loop produced, and it still isn't a success.
+The diagnosis was right, and the repair removed the smearing: raters moved usability from 0 to 1. It is still not a full success, because the scene was regenerated. That pattern explains most of the results that follow.
 
-### Rater agreement
+### 5.3 Why it didn't win overall
+
+**1. The editor set the ceiling on removal.** All 35 removal images, across every condition, removed the object, but **none preserved the rest of the scene**. BAGEL regenerates the whole frame, so the output comes back smoothed, shifted, or with other objects changed. When no candidate is a success, no check or selection step can produce one. Removal scored 0/15 everywhere.
+
+**2. Lighting came down to usability.** Every lighting image did the change and preserved the scene. Whether it succeeded depended only on whether the brightness level looked right.
+
+**3. The judge was unreliable.** On the 24 first-edit checks that could be read, Qwen agreed with the humans on only 9:
+
+| Qwen check vs humans (first edits) | True accept | False accept | True reject | False reject | Unparseable |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Removal | 0 | 4 | 5 | 0 | 6 |
+| Lighting | 2 | 6 | 2 | 5 | 0 |
+
+- **False acceptances** stop the loop on bad edits.
+- **False rejections** send good edits into repair, which can only waste an action or make things worse.
+
+**4. Repair didn't rescue failures.** 11 of the 12 flagged tasks were repaired (one lighting proposal was invalid). **0/11 repairs turned a failure into a success, and 2/11 made a successful lighting edit worse.**
+
+**5. The judge sometimes produced no answer.** Under greedy decoding, Qwen3-VL-4B-Thinking sometimes repeated itself until it ran out of tokens. 6/30 checks (all removal) and 8/41 compares stayed unreadable, even after a retry with twice the token budget. By the frozen rule the first edit stood, so on 6 of the 15 removal tasks EditAgentLite was effectively one-shot.
+
+The failure cases, side by side:
+
+<p align="center"><img src="final/report/figures/fig_case_gallery.png" width="95%" alt="Failure analysis gallery"></p>
+
+| Row | What went wrong |
+| --- | --- |
+| (a) `lighting_0537_0` | Nothing. A clean dimming success, for reference. |
+| (b) `lighting_0177_3` | **Repair hurt.** Qwen falsely rejected a successful edit, and the brighter repair won the compare and failed on usability. This is EditAgentLite's one loss to one-shot. |
+| (c) `removal_0314_0` | **False acceptance.** The partition is gone, but the scene isn't preserved in either sample. |
+| (d) `lighting_1447_0` | **False rejection** with no harm done: the repair was also good, so the only cost was time. |
+| (e) `removal_0249_3` | The demo case: a correct diagnosis and a better image, but still a failure. |
+
+### 5.4 Can we trust the ratings?
+
+Yes. All three raters agreed on almost every image:
 
 | Component | Unanimous | Fleiss κ |
 | --- | ---: | ---: |
@@ -166,80 +181,85 @@ Raters agreed the repair is more usable, but no rater found the scene preserved.
 | Usability | 65/71 | 0.825 |
 | Full success | 67/71 | 0.874 |
 
-The κ of −0.005 for requested change is the known artefact of near-unanimous data: 212 of 213 votes were "yes". The unanimity count is the meaningful figure there.
+The κ of −0.005 for requested change is a known artefact of near-unanimous data: 212 of 213 votes were "yes". The 70/71 unanimity is the meaningful figure there.
 
-## 5. Conclusions
+## 6. Conclusions
 
-1. **Under a two-action budget, a small-VLM check-and-repair loop gave no measurable benefit** over one-shot editing or over sampling twice, and it cost about 6× the wall-clock time.
-2. **The agent is only as good as its judge.** Qwen3-VL-4B-Thinking agreed with humans on 9 of 24 readable checks. It erred in both directions and sometimes produced no readable answer. Prompt tuning moved dev agreement from 2/10 to 5/10, not to the 7/10 target.
-3. **The editor sets the ceiling.** For removal, BAGEL's whole-frame regeneration broke preservation on every image. Neither selection nor instruction rewriting fixed that, and the oracle bound confirms there was nothing to select.
-4. **What would need to change for the idea to work:** an editor that preserves unedited regions (for example mask-based inpainting for removal), a stronger or better-calibrated judge, and decoding that can't loop. Each of these is a different experiment from the one we ran.
+1. **The idea is sound in structure, but the components aren't ready.** EditAgentLite stayed within budget (1.37 actions per task) and did the right thing on several tasks: it stopped early on good edits, kept a good edit when two-sample picked a bad one, and diagnosed real artifacts. But it did not improve success: 6/30 against one-shot's 7/30.
+2. **A small judge is the bottleneck.** Qwen3-VL-4B-Thinking agreed with humans on 9 of 24 readable checks. It erred in both directions and sometimes gave no readable answer at all. Prompt tuning lifted dev agreement from 2/10 to 5/10, not to the 7/10 target. An agent loop can't be better than its judge.
+3. **The editor sets the ceiling.** For removal, BAGEL's whole-frame regeneration broke preservation on every image. No selection or instruction rewrite fixed that, and the oracle bound shows there was nothing better to select.
+4. **What would make the idea work:**
+   - an editor that leaves unedited regions untouched, such as mask-based inpainting for removal
+   - a stronger or better-calibrated judge
+   - decoding that cannot loop
+
+   Each is a separate experiment from the one reported here.
 
 ### Limitations
 
-- **Small sample, counts only.** n = 30 (15 per edit type), so we make no significance claims. The results show no measurable benefit, not a proven absence of one.
-- **Raters were not naive.** They are the authors and knew the pipeline existed, although the cards were blind to condition.
-- **Dev verdicts and screening were done by an AI.** The dev reference verdicts and the source-image task screen were written by Claude (an AI assistant) on Akshat's behalf and were not reviewed by the team. They steered tuning and task selection only; they are not results.
-- **Deviations from the plan, all disclosed:**
+- **Small sample, counts only.** n = 30 (15 per edit type), and the differences are one task. We make no significance claims. The result is *no measurable benefit*, not proof that there is none.
+- **Raters were not naive.** They are the authors and knew the pipeline existed, although the cards hid the condition.
+- **Some reference work was AI-written.** The dev reference verdicts and the source-image task screen were written by Claude (an AI assistant) on Akshat's behalf and were not reviewed by the team. They guided tuning and task selection only and are not results.
+- **Deviations from the plan, all disclosed in [`final/stage_b_record.md`](final/stage_b_record.md):**
   - Stage B was run by Claude from Akshat's account.
-  - Only 2 of the 3 allowed prompt versions were tried.
-  - A scoring bug was fixed after prompt selection; the decision is unchanged.
-  - The prompts were committed after the test run, with evidence they were unchanged.
+  - 2 of the 3 allowed prompt versions were tried.
+  - A scoring bug was fixed after prompt selection; the selection is unchanged.
+  - The prompts were committed after the test run, with evidence that they were unchanged.
+- **Scope.** Two edit types, one editor per type, one 4B judge and a single repair round.
 
-  See [`final/stage_b_record.md`](final/stage_b_record.md).
-- **Scope:** two edit types, one editor per type, one 4B judge, one repair round.
-
-## 6. Repository layout
+## 7. Repository layout
 
 ```text
-README.md                    this file
-FINAL_EXPERIMENT_PLAN.md     pre-registered protocol, staged three-person runbook, how to run (§8)
+README.md                    this overview
+FINAL_EXPERIMENT_PLAN.md     pre-registered protocol and staged runbook (how to run: §8)
 RESULTS_REPORT.md            midterm pilot report (separate, earlier result)
 final/
-  manifest.csv               the 40 frozen tasks (dev/test split)
-  screening_*.csv            task screening decisions and exclusions
+  manifest.csv, screening_*  the 40 frozen tasks and how they were chosen
   prompts/                   v1.json, v2.json, ACTIVE (= v2)
-  prompt_log.md              prompt-tuning experiments; dev_agreement.md, dev_verdicts.csv
-  environment.md             GPU host, library versions, model revisions, timings
+  prompt_log.md              prompt-tuning experiments (+ dev_agreement.md, dev_verdicts.csv)
+  environment.md             GPU host, versions, model revisions, timings
   stage_b_record.md          test-run record, checksums, deviations
   results_section.md         full results write-up
-  report/                    report.tex, report.pdf, report-size figures, REVIEW_NOTES.md
-  demo/                      demo.html (self-contained) and narration
-  HANDOFF_*.md               stage-to-stage handoffs
+  report/                    report.tex, report.pdf, figures/, REVIEW_NOTES.md
+  demo/                      demo.html and narration
 scripts/
-  setup_vm.sh, download_models.py       environment
-  prepare_final.py                      task sampling and freeze
-  final_run.py, final_*_worker.py       three-condition pipeline (BAGEL / Qwen workers)
-  final_dev_agreement.py                prompt-tuning agreement
-  prepare_final_ratings.py              blind rating packet
-  analyze_final.py                      every reported number and figure
+  setup_vm.sh, download_models.py              environment
+  prepare_final.py                             task sampling and freeze
+  final_run.py, final_*_worker.py              three-condition pipeline
+  final_dev_agreement.py                       prompt-tuning agreement
+  prepare_final_ratings.py, analyze_final.py   blind rating packet; every reported number
   make_case_gallery.py, make_report_figures.py, make_demo.py
-outputs/final_artifacts/     calls.jsonl, conditions_*.csv, checksums, ratings, results_final.json, figures
+outputs/final_artifacts/     call log, conditions, checksums, ratings, results, figures
 outputs/pilot_artifacts/     midterm pilot logs, ratings and figures
 ```
 
-Images, model weights and dataset files are not in git. The full set of generated images (`final_outputs.tgz`, with sha256) is on the team's shared drive. The private rating key is never committed. The per-vote file `final_ratings.csv` already carries each card's task and stage.
+Model weights, dataset images and the full set of generated images are not in git. The generated images are on the team drive (`final_outputs.tgz`, with sha256). The private rating key is never committed. `final_ratings.csv` already records each vote's task and stage.
 
-## 7. Reproducing
+## 8. Reproducing
 
-- **Check the headline numbers from committed files alone.** `outputs/final_artifacts/final_ratings.csv` has every vote with its task and stage, and `conditions_test_v2.csv` gives each condition's selected stage. Majority of 3 per component, then full success means all three are yes.
-- **Re-run the full analysis** on a laptop with no GPU. It needs `final_outputs.tgz` from the team drive, extracted at the repo root, and the private rating key:
+- **Check the headline numbers from committed files alone.** In `outputs/final_artifacts/final_ratings.csv`, take the majority of the 3 votes per component. A candidate is a full success when all three components pass. Then use `conditions_test_v2.csv` to see which candidate each condition selected.
+- **Re-run the full analysis** on a laptop. It needs `final_outputs.tgz` extracted at the repo root and the private rating key:
   ```bash
-  pip install matplotlib
-  python3 scripts/analyze_final.py
+  pip install matplotlib && python3 scripts/analyze_final.py
+  ```
+- **Regenerate the best-results figure:**
+  ```bash
+  python3 scripts/make_case_gallery.py --out final/report/figures/fig_best_results.png \
+    --case "lighting_0001_6:second:(a) Qwen passed it; EditAgentLite stopped after 1 action" \
+    --case "lighting_0273_1:second:(b) EditAgentLite kept the good first edit" \
+    --case "lighting_0096_4:repair:(c) First edit and repair both succeed" \
+    --case "removal_1392_2:second:(d) Best removal attempt, still not a success"
   ```
 - **Re-run the pipeline** on a GPU with ≥ 24 GB:
   1. Run `scripts/setup_vm.sh` and `scripts/download_models.py`.
   2. Run `scripts/final_run.py --split test --stage all`.
 
-  Seeds, factors, prompts and model revisions are all pinned. See [`FINAL_EXPERIMENT_PLAN.md` §8](FINAL_EXPERIMENT_PLAN.md#8-how-to-run) and [`final/environment.md`](final/environment.md).
-- **Plumbing test without models:** set `EDITAGENTLITE_FAKE_MODELS=1` and use an output `--name` that contains `fake`.
+  Seeds, factors, prompts and model revisions are all pinned. See [`FINAL_EXPERIMENT_PLAN.md` §8](FINAL_EXPERIMENT_PLAN.md#8-how-to-run).
+- **Test the plumbing without models:** set `EDITAGENTLITE_FAKE_MODELS=1` and use an output `--name` that contains `fake`.
 
-## 8. Data and licence notes
+## 9. Data, licence and related work
 
-Task images come from [Complex-Edit](https://huggingface.co/datasets/UCSC-VLAA/Complex-Edit) (CC BY-NC 4.0) and are used here for non-commercial course research. The repository stores task IDs and selection rules, not the dataset. The few example images shown above are derived from Complex-Edit sources and fall under the same licence.
-
-## Related work
+Task images come from [Complex-Edit](https://huggingface.co/datasets/UCSC-VLAA/Complex-Edit) (CC BY-NC 4.0) and are used for non-commercial course research. The repository stores task IDs and selection rules, not the dataset. The example images above are derived from Complex-Edit sources and fall under the same licence.
 
 - [EditAgent: Rethinking Agentic Image Editing](https://arxiv.org/abs/2610.39664): tool routing, verification and retries at a much larger budget. We do not reproduce it.
 - [Complex-Edit](https://arxiv.org/abs/2504.13143) · [BAGEL](https://arxiv.org/abs/2505.14683) ([code](https://github.com/ByteDance-Seed/Bagel)) · [Qwen3-VL](https://arxiv.org/abs/2511.21631)

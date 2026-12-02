@@ -18,3 +18,8 @@ checkpoints/
 
 # Private rating answer keys: never commit, even with git add -f
 rating_key_PRIVATE.csv
+
+# LaTeX build files (report.pdf is committed)
+final/report/*.aux
+final/report/*.log
+final/report/*.out

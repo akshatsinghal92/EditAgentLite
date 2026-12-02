@@ -4,18 +4,18 @@
 **Starts:** Day 1 is the day Stage A begins. Write the real dates into the table in Section 6 before starting.
 **Purpose:** Answer the README research question on a frozen 40-task set. With at most two editing actions, does failure-specific repair beat one-shot editing and two independent attempts, while using fewer than two actions on average?
 
-## Status and reassignment (updated 2026-12-01)
+## Status and reassignment (updated 2026-12-02)
 
 Akshat finished **both Stage A and Stage B**: PRs #5 and #6. Stage B was run by Claude from Akshat's account; see `final/stage_b_record.md`. The remaining work is reassigned so that it still runs as one person after another:
 
 | Stage | Owner | Status |
 | --- | --- | --- |
-| 0: midterm third rating | **Ashvin** | open |
+| 0: midterm third rating | **Ashvin** | ✅ done (PR #7) |
 | A: environment, tasks, pipeline | Akshat | ✅ done |
 | B: dev tuning, prompt freeze, test run | Akshat (originally Ashvin) | ✅ done; prompt v2 frozen, 30/30 test tasks, outputs on the shared drive |
-| C1: rating window, consolidation, analysis, figures, results section | **Ashvin** (everyone rates) | open; the rating packet is built |
-| C2: report draft | **Shubhangi** | starts from Ashvin's C1 package |
-| D: review, demo, submit | everyone (demo: Shubhangi) | open |
+| C1: rating window, consolidation, analysis, figures, results section | **Ashvin** (everyone rates) | ✅ done (`final-stage-c1`); 71 cards × 3 raters, `final/results_section.md` |
+| C2: report draft | **Shubhangi** | 📝 draft ready for review: `final/report/report.pdf` (see `final/report/REVIEW_NOTES.md`) |
+| D: review, demo, submit | everyone (demo: Shubhangi) | open; demo built (`final/demo/demo.html`); review checklist in `final/report/REVIEW_NOTES.md` |
 
 Shared drive: https://drive.google.com/drive/folders/1o3Nx9yBoqheQLsNDmtq3IFJe0s_BiIkg?usp=sharing. Ashvin's step-by-step handoff is `final/HANDOFF_ASHVIN.md`.
 

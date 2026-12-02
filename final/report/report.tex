@@ -1,0 +1,201 @@
+% EditAgentLite final report: Stage C2 draft.
+% Layout approximates the CVPR camera-ready format used for the midterm (two columns, 10 pt Times,
+% 6.875 in x 8.875 in text block). Before submission, move the body into the official CVPR template
+% on Overleaf and check the course page limit (see final/report/REVIEW_NOTES.md).
+% Every number comes from outputs/final_artifacts/results_final.json or final/stage_b_record.md.
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage{times}
+\usepackage[top=1in,textwidth=6.875in,textheight=8.875in,columnsep=0.3125in,
+            hcentering]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\setlist{nosep,leftmargin=1.2em}
+\graphicspath{{figures/}}
+\newcommand{\eal}{EditAgentLite}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\title{\vspace{-0.3in}\eal: Does Failure-Specific Repair Help\\Budget-Limited Image Editing? A Negative Result}
+\author{Akshat Singhal \qquad Ashvin Sehgal \qquad Shubhangi Katariyar\\
+University of Wisconsin--Madison\\
+{\small Code, logs and ratings: \url{https://github.com/akshatsinghal92/EditAgentLite}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Agentic image editors check their own output with a vision--language model (VLM) and retry when the check fails. We ask whether a minimal version of this loop pays off under a tight budget of at most two editing actions per task. In \eal, Qwen3-VL-4B-Thinking checks a first edit and, if it finds a problem, requests one targeted repair, then picks the better of the two candidates. On 30 held-out Complex-Edit tasks (15 object removals with BAGEL-7B-MoT, 15 global lighting changes with a brightness tool), we compare \eal{} with a one-shot edit and with two independent samples plus a VLM pick. Three raters scored all 71 unique candidates blind. Full success was 7/30 for one-shot, 6/30 for two samples and 6/30 for \eal: no difference. \eal{} used 1.37 editing actions per task on average, but took about six times the wall-clock time of one-shot. No repair turned a failed edit into a success (0/11). Removal failed on preservation in every condition because the editor regenerates the whole frame, and the 4B judge agreed with humans on only 9 of 24 parsed checks. On this setup the bottlenecks were the editor and the judge, not the loop.
+\end{abstract}
+
+\section{Introduction}
+
+Instruction-based image editors often get most of a request right and something else wrong: the object is removed but the background shifts, or the lighting changes too much. Agentic systems such as EditAgent~\cite{editagent} respond by routing edits to several tools, attaching a verification record to each candidate and letting a VLM judge rank them. These systems spend many model calls per image. We study the opposite end of the cost scale: \emph{with at most two editing actions, does failure-specific repair improve edit success over a single edit and over two independent edits, while using fewer than two actions on average?}
+
+\eal{} is a two-action policy. A small VLM checks the first edit; if it passes, the loop stops after one action. Otherwise the VLM names the failure, proposes one repair, and picks between the first edit and the repair. The natural baseline for the same budget is to sample twice and let the same VLM pick, so a gain from \eal{} would have to come from the diagnosis and targeted repair, not from having a second candidate.
+
+Our contributions are a frozen, pre-registered three-condition protocol on a 40-task Complex-Edit~\cite{complexedit} subset; blind ratings of every unique candidate by three raters; and a measured negative result with a breakdown of where the loop fails. A midterm pilot on eight tasks~\cite{pilot} motivated the protocol: there, the same VLM's labels simply followed the edit type. The pilot is earlier and separate work, and none of its numbers enter the counts below.
+
+\section{Method}
+
+\paragraph{Editors.} Object removal uses BAGEL-7B-MoT~\cite{bagel} (NF4, 30 timesteps, default guidance), a unified multimodal model that edits by regenerating the image. Global lighting uses a deterministic Pillow brightness operator with contrast fixed at 1.0. Each task uses exactly one editor, so routing is fixed by edit type.
+
+\paragraph{Judge.} Qwen3-VL-4B-Thinking~\cite{qwen3vl} (bfloat16, greedy decoding) has two jobs. \emph{Check} sees the source, the edit and the instruction, and returns one label from \code{pass}, \code{incomplete\_edit}, \code{wrong\_target}, \code{unwanted\_change}, \code{wrong\_strength}, \code{artifact} or \code{uncertain}, plus a repair proposal. Any label other than \code{pass} is a flag. \emph{Compare} sees the source and two candidates in a seeded random order and returns the better one. Both prompts were tuned on development tasks only and then frozen (\cref{sec:setup}).
+
+\paragraph{Repair.} For removal, Qwen rewrites the BAGEL instruction and BAGEL edits the \emph{original} source again. For lighting, Qwen proposes a brightness factor in $[0.5, 2.0]$, in the requested direction and at least 0.03 from the first factor; the tool is applied to the original source. An invalid proposal is logged as \code{unsupported\_repair} and the first edit stands. There is at most one repair per task.
+
+\paragraph{Conditions.} All three conditions share the same first edit, which is generated once.
+\begin{itemize}
+\item \textbf{One-shot:} the first edit. One action, no VLM call.
+\item \textbf{Two-sample:} the first edit plus an independent second sample; compare picks one. Two actions, one VLM call.
+\item \textbf{\eal:} check the first edit. On \code{pass}, stop. Otherwise repair, and compare picks between first edit and repair. One or two actions, one or two VLM calls.
+\end{itemize}
+For removal, the second sample and the repair use the same BAGEL seed (2027; the first edit uses 2026), so on flagged tasks they differ only in the instruction. For lighting, the second sample uses a predeclared stronger factor (1.45 when brightening, 0.65 when dimming, versus 1.25 and 0.80 for the first edit), so two-sample is not a duplicate of the first edit.
+
+\paragraph{Unreadable judge output.} If Qwen's answer cannot be parsed, the call is retried once with twice the token budget. If it still fails, the task is treated as unflagged (check) or the first edit is kept (compare).
+
+\section{Experimental setup}
+\label{sec:setup}
+
+\paragraph{Tasks.} We used atomic instructions from the real-image test split of Complex-Edit~\cite{complexedit}. Regex filters gave a pool of \code{Remove an Object} and global-lighting candidates; the eight pilot images were excluded. A source-only screen, done before any model was run, rejected absent, ambiguous or duplicated targets, local or targeted lighting, colour or mood changes and requests that need new content. Of 61 screened candidates, 21 were rejected (15 removal, 6 lighting). With seed 2026 we froze 20 removal and 20 lighting tasks: the first 5 of each are development tasks and the next 15 are test tasks. This is a 40-task course subset, not an official Complex-Edit score.
+
+\paragraph{Prompt tuning.} Prompts were tuned on the 10 development tasks only, against reference pass/fail verdicts on the development first edits. Prompt v1 agreed with the verdicts on 2/10 tasks; v2, which adds an explicit three-point inspection order, category-specific rules and a fixed compare procedure, agreed on 5/10. A selection rule fixed in advance froze v2. The planned 7/10 target was not met, and v3 was not tried.
+
+\paragraph{Run.} The 30 test tasks were run once under all three conditions on one GCP \code{g2-standard-8} Spot VM with one NVIDIA L4 GPU. Each model was loaded once per stage in a persistent process, and every call logged its wall-clock duration, with model loading logged separately. BAGEL's 512\,px outputs were resized to the 500\,px sources with Lanczos resampling. Model revisions, software versions and the full call log are in the repository.
+
+\paragraph{Human rating.} Conditions share images, so the 90 condition outputs reduce to 71 unique candidates (30 first edits, 30 second samples, 11 repairs). All three authors rated every candidate independently. Each card showed only the source, the instruction and one candidate, in a per-rater shuffled order with no condition or stage shown. Each card had three binary questions: \emph{requested change} (clearly carried out), \emph{preservation} (nothing unrelated changed) and \emph{usability} (acceptable as a final result without further editing; smears, blur, warping, clipped highlights or crushed shadows mean no). Each component takes the majority of three votes, and a candidate is a \emph{full success} only if all three components are 1. With n = 30 we report counts only and make no significance claims.
+
+\section{Results}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lccc|ccccc}
+\toprule
+& \multicolumn{3}{c|}{Full success} & \multicolumn{5}{c}{Mean cost per task} \\
+Condition & Removal & Lighting & All & Edit actions & BAGEL calls & Tool calls & Qwen calls & Seconds \\
+\midrule
+One-shot & 0/15 & 7/15 & \textbf{7/30} & 1.00 & 0.50 & 0.50 & 0.00 & 25.5 \\
+Two-sample & 0/15 & 6/15 & \textbf{6/30} & 2.00 & 1.00 & 1.00 & 1.00 & 150.5 \\
+\eal & 0/15 & 6/15 & \textbf{6/30} & 1.37 & 0.67 & 0.70 & 1.37 & 148.3 \\
+\bottomrule
+\end{tabular}
+\caption{Main result on the 30 test tasks. Full success is the majority of 3 blind raters on all three components. Seconds exclude model loading (645\,s for BAGEL and 240\,s for Qwen, summed over all worker processes). No run failed to execute.}
+\label{tab:main}
+\end{table*}
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\textwidth]{fig_case_gallery.png}
+\caption{Five test cases. Each row shows the source, the first edit and a second candidate (second sample or repair), with the human verdict for each candidate as requested change / preservation / usability. (a) A clear success. (b) The one loss to one-shot: Qwen flagged a good lighting edit and the selected repair over-brightened it. (c) A Qwen false acceptance: the seat partition is gone, but BAGEL changed the rest of the scene. (d) A Qwen false rejection that cost nothing: the repair was also a success. (e) The only repair that improved anything: usability went from 0 to 1, but preservation still failed. Panels are cropped from the frozen C1 gallery at about 400\,px.}
+\label{fig:gallery}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_success_by_condition.png}
+\caption{Full successes per condition and edit type. Removal is 0/15 everywhere; the three conditions differ by one lighting task.}
+\label{fig:success}
+\end{figure}
+
+\paragraph{Main result.} \Cref{tab:main} and \cref{fig:success} show no difference in quality between conditions: 7, 6 and 6 full successes out of 30. \eal{} met the budget condition, using 1.37 editing actions per task against 2.00 for two-sample (\cref{fig:cost}), but its wall-clock time (148.3\,s) was close to two-sample's (150.5\,s) and about six times one-shot's (25.5\,s). The time goes to the judge rather than the editors: a Qwen call took about 53--60\,s when it parsed and about 234\,s when it looped and failed, against about 51\,s per BAGEL edit and 0.1\,s per brightness edit.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_quality_cost.png}
+\caption{Quality against editing budget. \eal{} uses fewer actions than two-sample, at no gain over one-shot. Wall-clock time is in \cref{tab:main}.}
+\label{fig:cost}
+\end{figure}
+
+\paragraph{Why: per-component counts.} Every removal candidate in every condition did the requested change, and none preserved the rest of the image. BAGEL regenerates the whole frame, so the scene returns smoothed, shifted or with other objects altered (\cref{fig:gallery}c, e). No checking or selection step can produce a success when neither candidate contains one. Conversely, every lighting candidate did the change and preserved the scene, so lighting success depended only on whether raters found the brightness level usable.
+
+\paragraph{Paired comparison and oracle.} Per task, comparing full success and then the number of components passed, \eal{} against one-shot gives 1 win, 28 ties and 1 loss; against two-sample, 2 wins, 27 ties and 1 loss. The loss (\code{lighting\_0177\_3}) is a successful first edit that Qwen flagged as too weak; the repair over-brightened it and compare selected the repair (\cref{fig:gallery}b). The win over one-shot is on the component tiebreak only (\code{removal\_0249\_3}, both outputs still failures). A perfect selector between the first edit and the second sample would reach 7/30, the same as one-shot: the second sample never rescued a failed first edit, so sampling twice had no headroom on this test set.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+& True & False & True & False & Unpars- \\
+& accept & accept & reject & reject & eable \\
+\midrule
+Removal & 0 & 4 & 5 & 0 & 6 \\
+Lighting & 2 & 6 & 2 & 5 & 0 \\
+All & 2 & 10 & 7 & 5 & 6 \\
+\bottomrule
+\end{tabular}
+\caption{Qwen's check on the 30 first edits against human full success. ``Accept'' is Qwen's \code{pass}.}
+\label{tab:judge}
+\end{table}
+
+\paragraph{Qwen as a judge.} \Cref{tab:judge} compares the check with the human verdict on first edits. Of the 24 checks that parsed, Qwen agreed with humans on 9. It passed 12 of those 24, while humans passed 7 of all 30 first edits. Its errors run both ways: it accepted 4 removals that humans failed on preservation, rejected 5 of the 7 lighting edits that humans accepted, and accepted 6 lighting edits that humans failed on usability. The false rejections are what send good edits into repair. The compare call rarely mattered, because most pairs were rated identically by humans. Of the 23 two-sample compares that parsed, 20 were between human-tied candidates, and on the other 3 Qwen picked the better candidate twice. Of the 10 \eal{} compares that parsed, 7 were human ties, and Qwen picked the better candidate in 2 of the other 3. That is too few decided pairs to estimate compare accuracy.
+
+\paragraph{Repair.} Repair ran on 11 of the 12 flagged tasks: all 5 flagged removals and 6 of the 7 flagged lighting tasks. The 7th lighting task (\code{lighting\_0566\_5}) had an invalid brightness proposal (1.25, matching the first edit) and kept the first edit as \code{unsupported\_repair}. None turned a failed first edit into a full success (0/11), and 2 made a successful lighting edit unsuccessful. Against the first edit, removal repairs were better once and the same four times; lighting repairs were the same four times and worse twice. The one improvement (\code{removal\_0249\_3}) raised usability from a heavily artifacted first edit, but preservation still failed (\cref{fig:gallery}e). For removal, where repair and second sample share a seed, the rewritten instruction was better than the original once, the same three times and worse once.
+
+\paragraph{Reliability.} Every BAGEL, brightness and Qwen job completed. Qwen's output was unreadable in 6/30 checks (all removal) and 8/41 compares, even after the retry: under greedy decoding, Qwen3-VL-4B-Thinking repeated itself until it ran out of tokens. By the frozen rule the first edit was kept, so \eal{} behaved as one-shot on 6 of the 15 removal tasks. Flagged tasks were labelled \code{incomplete\_edit} 7 times, \code{unwanted\_change} 3 times and \code{artifact} twice.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+Component & Unanimous & Fleiss' $\kappa$ \\
+\midrule
+Requested change & 70/71 & $-0.005$ \\
+Preservation & 69/71 & 0.962 \\
+Usability & 65/71 & 0.825 \\
+Full success & 67/71 & 0.874 \\
+\bottomrule
+\end{tabular}
+\caption{Agreement among the three raters on 71 candidates.}
+\label{tab:agree}
+\end{table}
+
+\paragraph{Rater agreement.} Agreement was high (\cref{tab:agree}). Fleiss' $\kappa$~\cite{fleiss} for requested change is $-0.005$ only because 212 of 213 votes were ``yes'': when almost every answer falls in one category, $\kappa$ is near zero regardless of agreement~\cite{feinstein}. Its unanimity, 70/71, is the meaningful figure. Usability had the lowest agreement, and 4 of the 71 candidates did not get a unanimous full-success verdict.
+
+\paragraph{Demo.} The repository's demo (\code{final/demo/}) steps through \code{removal\_0249\_3}: the first edit; Qwen's diagnosis (\code{artifact}, ``blurring and smoothing in the background and dirt path''); the BAGEL repair with Qwen's rewritten instruction; and the compare, which picks the repair. Raters judged the repair more usable but still not preserved, so the task remains a failure.
+
+
+\section{Limitations}
+
+\begin{itemize}
+\item \textbf{Small sample, counts only.} With n = 30 (15 per edit type) and differences of one task, we make no significance claims. The result shows no measurable benefit, not a proven absence of one.
+\item \textbf{Weak judge.} On the development split, Qwen agreed with the reference verdicts on only 5/10 tasks, below the planned 7/10. On test it agreed with humans on 9 of 24 parsed checks. The loop is only as good as its judge, and these results largely measure this judge.
+\item \textbf{Development verdicts and task screening were written by Claude, unreviewed.} The reference verdicts used to tune and select prompt v2 were written by Claude (an AI assistant) on Akshat Singhal's behalf, before Qwen's labels were viewed, and were not reviewed by the rest of the team. They steered tuning only and are not results. The source-only task screen was likewise written by Claude for Akshat Singhal before any model was run.
+\item \textbf{Raters were not naive.} The raters are the authors and knew the pipeline existed. Cards were blind to condition and shuffled, but the raters knew what kinds of output the system produces.
+\item \textbf{Deviations from the plan.} Stage B (prompt tuning and the test run) was run by Claude from Akshat Singhal's account rather than by its planned owner, Ashvin Sehgal. Only 2 of the 3 allowed prompt versions were tried. A scoring bug in the development-agreement script was fixed after selection (the logged 8/10 for v2 is 5/10 when corrected); the selection is unchanged. The prompts were committed after the test run, with evidence that they were unchanged: the committed file is byte-identical to the VM copy, and all 94 v2 Qwen records contain exactly the committed prompt text.
+\item \textbf{Scope.} Two edit types, one editor per type, one 4B judge and one repair round. Removal results reflect BAGEL's whole-frame regeneration more than anything the agent controls, and the lighting tool can only change global brightness.
+\end{itemize}
+
+\section{Next steps}
+
+The results point at the editor and the judge, so that is where we would spend effort next.
+\begin{itemize}
+\item \textbf{An editor that preserves unedited regions.} Mask-guided removal, or pasting BAGEL's output back only inside a mask, would address the 0/15 preservation failure directly. That also gives repair something to fix.
+\item \textbf{A cheap preservation check.} Qwen accepted removals that changed the whole scene. A pixel- or feature-difference test outside the edited region could catch these failures without a VLM call.
+\item \textbf{A stronger or calibrated judge.} A larger VLM, or one calibrated on rated examples, is needed before repair can help: with 5 false rejections on 7 good lighting edits, repair mostly risked good images.
+\item \textbf{Decoding that cannot loop.} Repetition penalties, sampling, a non-thinking variant or a shorter answer format could remove the parse failures, which made \eal{} fall back to one-shot on 6 of 15 removals and cost about 234\,s each.
+\item \textbf{A larger test set and more edit types,} so that differences of a few tasks can be told apart from noise.
+\end{itemize}
+
+\section*{Contributions}
+\small
+Akshat Singhal built the environment, froze the tasks, wrote the three-condition pipeline (Stage A), and oversaw the development tuning and test run (Stage B, run by Claude from his account). Ashvin Sehgal completed the midterm third rating, consolidated the ratings, ran the analysis, made the figures and wrote the results section (Stage C1). Shubhangi Katariyar drafted the report and built the demo (Stages C2/D). All three authors rated every candidate.
+
+\begin{thebibliography}{9}\small
+\bibitem{editagent} H.~Xu, T.~Wang, J.~Li, J.~Mu, Y.~Xiong, J.~Zhang, Z.~Tu, and M.~Xu. EditAgent: Rethinking agentic image editing. \emph{arXiv:2610.39664}, 2026.
+\bibitem{complexedit} S.~Yang, M.~Hui, B.~Zhao, Y.~Zhou, N.~Ruiz, and C.~Xie. Complex-Edit: CoT-like instruction generation for complexity-controllable image editing benchmark. \emph{Transactions on Machine Learning Research}, 2026. arXiv:2504.13143.
+\bibitem{bagel} C.~Deng, D.~Zhu, K.~Li, C.~Gou, F.~Li, Z.~Wang, S.~Zhong, W.~Yu, X.~Nie, Z.~Song, G.~Shi, and H.~Fan. Emerging properties in unified multimodal pretraining. \emph{arXiv:2505.14683}, 2025.
+\bibitem{qwen3vl} S.~Bai \emph{et al.} (Qwen Team). Qwen3-VL technical report. \emph{arXiv:2511.21631}, 2025.
+\bibitem{fleiss} J.~L. Fleiss. Measuring nominal scale agreement among many raters. \emph{Psychological Bulletin}, 76(5):378--382, 1971.
+\bibitem{feinstein} A.~R. Feinstein and D.~V. Cicchetti. High agreement but low kappa: I. The problems of two paradoxes. \emph{Journal of Clinical Epidemiology}, 43(6):543--549, 1990.
+\bibitem{pilot} A.~Singhal, A.~Sehgal, and S.~Katariyar. EditAgentLite midterm pilot: experiment and results report. Course midterm, 2026. \code{RESULTS\_REPORT.md} in the project repository.
+\end{thebibliography}
+
+\end{document}

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Persistent Qwen3-VL-4B-Thinking worker for `check` and `compare` jobs.
+"""Persistent Qwen3-VL worker for `check` and `compare` jobs (default: Qwen3-VL-4B-Thinking).
+
+Stage E passes --model (any models/<name> Qwen3-VL checkpoint) and --prompt-version; without
+them the behaviour is exactly the Stage A-C pipeline.
 
 check job:   {"job_id","task_id","stage":"check","role","category","direction",
               "instruction","first_factor","source","edited","output","attempt"}
@@ -27,7 +30,7 @@ from final_common import (LABELS, QWEN_MAX_NEW_TOKENS, ROOT, Timer, append_jsonl
                           load_prompts, model_revision, now_iso, read_jsonl, rel)
 
 FAKE = os.environ.get("EDITAGENTLITE_FAKE_MODELS") == "1"
-MODEL_DIR = ROOT / "models/Qwen3-VL-4B-Thinking"
+DEFAULT_MODEL = "Qwen3-VL-4B-Thinking"
 
 
 def fill(template, values):
@@ -93,11 +96,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--jobs", required=True)
     parser.add_argument("--calls", required=True)
+    parser.add_argument("--model", default=DEFAULT_MODEL, help="directory name under models/")
+    parser.add_argument("--prompt-version", help="default: final/prompts/ACTIVE")
     args = parser.parse_args()
     jobs = read_jsonl(args.jobs)
-    version, prompts = load_prompts()
-    revision = "FAKE" if FAKE else model_revision(MODEL_DIR)
-    process = {"stage": "process", "tool_or_model": "Qwen3-VL-4B-Thinking", "model_revision": revision,
+    version, prompts = load_prompts(args.prompt_version)
+    model_name = args.model
+    model_dir = ROOT / "models" / model_name
+    revision = "FAKE" if FAKE else model_revision(model_dir)
+    process = {"stage": "process", "tool_or_model": model_name, "model_revision": revision,
                "prompt_version": version, "fake": FAKE, "jobs": len(jobs), "load_started_at": now_iso()}
     start = time.monotonic()
     torch = model = processor = None
@@ -105,8 +112,9 @@ def main():
         import torch
         from transformers import AutoProcessor, Qwen3VLForConditionalGeneration
         model = Qwen3VLForConditionalGeneration.from_pretrained(
-            MODEL_DIR, torch_dtype=torch.bfloat16, device_map="auto").eval()
-        processor = AutoProcessor.from_pretrained(MODEL_DIR)
+            model_dir, torch_dtype=torch.bfloat16, device_map="auto").eval()
+        processor = AutoProcessor.from_pretrained(model_dir)
+        process["parameters"] = sum(p.numel() for p in model.parameters())
     process["load_seconds"] = round(time.monotonic() - start, 3)
     process["load_ended_at"] = now_iso()
     append_jsonl(args.calls, process)
@@ -119,7 +127,7 @@ def main():
             continue
         output.parent.mkdir(parents=True, exist_ok=True)
         row = {key: job.get(key) for key in ("job_id", "task_id", "stage", "role", "attempt")}
-        row.update({"tool_or_model": "Qwen3-VL-4B-Thinking", "model_revision": revision,
+        row.update({"tool_or_model": model_name, "model_revision": revision,
                     "prompt_version": version, "fake": FAKE, "seed": None, "load_seconds": 0.0,
                     "input_image": rel(job["source"]),
                     "output_image": rel(job["edited"]) if job["stage"] == "check" else None,

@@ -1,0 +1,71 @@
+{
+  "model": "gemini-3.1-pro-preview",
+  "prompt_version": "g2",
+  "cards": 71,
+  "rated": 71,
+  "label": "automated model ratings, scored against Stage C human consensus",
+  "requested_change": {
+    "agree": 70,
+    "n": 71,
+    "kappa": 0.0,
+    "balanced_accuracy": 0.986,
+    "tp": 70,
+    "fn": 1,
+    "fp": 0,
+    "tn": 0
+  },
+  "preservation": {
+    "agree": 69,
+    "n": 71,
+    "kappa": 0.944,
+    "balanced_accuracy": 0.972,
+    "tp": 35,
+    "fn": 1,
+    "fp": 1,
+    "tn": 34
+  },
+  "usability": {
+    "agree": 64,
+    "n": 71,
+    "kappa": 0.697,
+    "balanced_accuracy": 0.84,
+    "tp": 11,
+    "fn": 4,
+    "fp": 3,
+    "tn": 53
+  },
+  "full_success": {
+    "agree": 64,
+    "n": 71,
+    "kappa": 0.68,
+    "balanced_accuracy": 0.85,
+    "tp": 10,
+    "fn": 3,
+    "fp": 4,
+    "tn": 54
+  },
+  "full_success_removal": {
+    "agree": 34,
+    "n": 35
+  },
+  "full_success_lighting": {
+    "agree": 30,
+    "n": 36
+  },
+  "gate": {
+    "full_success_agreement>=64": true,
+    "kappa>=0.6": true,
+    "preservation_agreement>=90%": true,
+    "false_accepts<=3": false,
+    "all_cards_rated": true
+  },
+  "gate_passed": false,
+  "self_consistency_unanimous_questions": "199/213",
+  "calls": {
+    "ok": 211,
+    "failed": 2,
+    "mean_seconds": 9.81,
+    "prompt_tokens": 331692,
+    "output_tokens": 92009
+  }
+}

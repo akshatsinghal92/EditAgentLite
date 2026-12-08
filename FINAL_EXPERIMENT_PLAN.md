@@ -16,6 +16,9 @@ Akshat finished **both Stage A and Stage B**: PRs #5 and #6. Stage B was run by 
 | C1: rating window, consolidation, analysis, figures, results section | **Ashvin** (everyone rates) | ✅ done (`final-stage-c1`); 71 cards × 3 raters, `final/results_section.md` |
 | C2: report draft | **Shubhangi** | 📝 draft ready for review: `final/report/report.pdf` (see `final/report/REVIEW_NOTES.md`) |
 | D: review, demo, submit | everyone (demo: Shubhangi) | open; demo built (`final/demo/demo.html`); review checklist in `final/report/REVIEW_NOTES.md` |
+| **E: follow-up experiments** (judge size; failure-specific repair tools; fresh held-out test) | **Akshat**; ratings by a validated, labelled Gemini (Vertex AI) rater (optional 36-card human spot check) | planned: [`final/stage_e/STAGE_E_PLAN.md`](final/stage_e/STAGE_E_PLAN.md). Never takes time from Stage D. |
+
+**Why Stage E exists.** The final study found no benefit: 7/30, 6/30 and 6/30, with an oracle bound of 7/30. The repair actions could not fix the failures that actually occurred: BAGEL regenerated the whole frame, and lighting brightening clipped highlights. Also, the 4B "small" judge was untested against smaller or model-free judges, and it was the slowest component. Stage E tests a judge-size scale from 0 parameters to 8B, adds repair tools that target those failures, and confirms the result on a fresh held-out set with a pre-registered paired test. The Stage A–C result stays the primary result, unchanged.
 
 Shared drive: https://drive.google.com/drive/folders/1o3Nx9yBoqheQLsNDmtq3IFJe0s_BiIkg?usp=sharing. Ashvin's step-by-step handoff is `final/HANDOFF_ASHVIN.md`.
 
@@ -177,6 +180,7 @@ Never commit model weights, dataset images, generated images or credentials. Eve
 | Days 5–8 | Akshat (done) | Dev run, frozen prompts, 30-task test outputs for 3 conditions | |
 | Days 9–12 | Ashvin: C1 ratings, analysis, figures (everyone rates alone); then Shubhangi: C2 report draft | Ratings, analysis, figures, results section; report draft | |
 | Days 13–14 | Whole team | Review, demo, submission | |
+| 12-03 → 12-10 (deadline) | Akshat (E1–E3); Gemini rates; everyone does the optional spot check | Stage E follow-up; see `final/stage_e/STAGE_E_PLAN.md` for its own schedule and stop rules | |
 
 If a stage slips, the next stage still starts on its day with whatever has been frozen. Shrink the scope by the fallback rules below and never take time from Stage D.
 

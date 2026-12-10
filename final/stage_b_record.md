@@ -118,5 +118,5 @@ Flag labels on the test split: `incomplete_edit` 7, `unwanted_change` 3, `artifa
 | All condition outputs for every test task, or failure rows | ✅ 30/30 tasks, 90 condition rows, no failures |
 | `conditions_test_v2.csv`, logs, checksums in Git | ✅ |
 | Tarball + sha256 in a shared store | ✅ uploaded to the [shared drive folder](https://drive.google.com/drive/folders/1o3Nx9yBoqheQLsNDmtq3IFJe0s_BiIkg?usp=sharing) inside `stage_b_handoff.zip` |
-| GPU host stopped | ⏳ VM left running at Akshat's request |
+| GPU host stopped | ✅ Left running at Akshat's request after Stage B; reused for Stage E, and stopped by GCP when billing was disabled (12-07 to 12-09). See `final/stage_e/STAGE_E_PLAN.md`. |
 | Rating packet built | ✅ 71 cards (30 first, 30 second, 11 repair) and 3 forms. The private key stays with Akshat until all forms are back. |

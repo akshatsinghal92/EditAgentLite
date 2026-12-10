@@ -3,7 +3,7 @@
 **Owner:** Akshat (runs E1–E3).
 **Agent models:** small models only (≤0.5B parameters, or none) do EditAgentLite's check, compare and grounding in E2/E3. Qwen3-VL 2B–8B appear only as reference points in E1 and one secondary E3 run.
 **Ratings for E2/E3:** **a Gemini model on Vertex AI as an automated rater** (billed to the GCP credits), validated first against the three human raters' 71 cards. Its ratings are always labelled as model ratings and are never presented as, or mixed with, human ratings (see [Automated rater](#automated-rater-gemini-on-vertex-ai)).
-**Status:** running since 2026-12-06 (see [Run log](#run-log-and-deviations)). **Deadline 2026-12-10**; see the dated [schedule](#schedule-and-stop-rules).
+**Status: ended early on 2026-12-09.** GCP billing for project `cs771-513220` was disabled while E1 was finishing, so the VM and its outputs can't be reached. What finished: validation V (failed) and most of E1 (partial results from run logs). E2 and E3 produced no usable results. See the [Run log](#run-log-and-deviations) and the team handoff [`WHO_DOES_WHAT.md`](WHO_DOES_WHAT.md).
 
 The final study (Stages A–C) is finished, and its result stands as the project's pre-registered primary result: one-shot 7/30, two-sample 6/30, EditAgentLite 6/30. Stage E does not change or replace it. Stage E is a separate follow-up with its own frozen rules, and it addresses two weaknesses in that result.
 
@@ -216,6 +216,8 @@ The original repairs could only re-run the same editor with a new instruction or
 | **Wed 12-09** | Human spot check (morning, about 20 min each); E3 analysis; README and report follow-up section; **Stage D review** | everyone (spot check, review); Akshat + Shubhangi (writing) | `results_stage_e.json`, final PDF | Report frozen 23:59 |
 | **Thu 12-10** | Submit; stop the VM; upload the outputs to the shared drive | everyone | submission | |
 
+**What actually happened (added 12-10):** 12-06 ran as planned (code, fake test, V, E1 started). E1 ran overnight into 12-07. Billing was lost before the 12-07 review, so the freeze, E3, the analysis and the report section did not happen. The stop rule applied: Stage D is protected and the missed steps were skipped. The remaining steps are in [`WHO_DOES_WHAT.md`](WHO_DOES_WHAT.md).
+
 **Stop rules:**
 - **Stage D (submission) is protected.** Missing a cut-off above means that step is skipped, never that the deadline moves. The minimum deliverable is E1 plus the reframing, with E2 as exploratory.
 - If G2 fails, skip E3.
@@ -223,7 +225,7 @@ The original repairs could only re-run the same editor with a new instruction or
 - **Human time needed:** only the optional 36-card spot check on Wed 12-09 morning, about 20 minutes per person. Tell Ashvin and Shubhangi now.
 - **Scope cuts in this order if time runs short:** (1) the J5 secondary run; (2) the Qwen Thinking judges in E1 (keep the Instruct ones); (3) the spot check; (4) E3 itself. E1 + V + the reframing is the floor.
 - Screening the fresh tasks follows Stage A: it is done from the source images only, before any model output, and the screener is recorded.
-- Restarting the VM: see plan Section 8. It is currently stopped; start it with `gcloud compute instances start editagentlite-final --zone us-east1-c --project cs771-513220`. Copy the outputs off after each experiment, and stop the VM whenever no run is active.
+- Restarting the VM: see plan Section 8. *(12-10: not possible while the project has no billing; see the Run log.)* It is currently stopped; start it with `gcloud compute instances start editagentlite-final --zone us-east1-c --project cs771-513220`. Copy the outputs off after each experiment, and stop the VM whenever no run is active.
 
 ## Run log and deviations
 
@@ -243,7 +245,7 @@ Each entry is dated (UTC) and records what changed from the text above.
 - **2026-12-06: source-only screening of the fresh E3 tasks** is done by the rater model (`stage_e_run.py screen`) and recorded as automated, under the same Stage A criteria. The Stage A screen was also done by a model, by Claude for Akshat.
 - **2026-12-06: validation V with rater prompt g2 also FAILED.** Results are in `rater_validation_g2.md`:
   - full success: 64/71 agreement (passes), κ 0.680 (passes);
-  - preservation: 68/71 agreement (passes);
+  - preservation: 69/71 agreement (passes; an earlier version of this entry said 68/71, which is the g1 figure);
   - **4 false accepts against a limit of 3 (fails)**.
   No further revision is allowed.
 - **2026-12-06: owner decision after V failed.** Akshat chose **"Gemini, exploratory only"**:
@@ -255,3 +257,15 @@ Each entry is dated (UTC) and records what changed from the text above.
 - **2026-12-06: E1 notes.**
   - SmolVLM-256M answers in free text or echoes the prompt instead of JSON; this is reported as parse failures, as the plan says.
   - The SigLIP judge first failed on a missing `sentencepiece` package. It was rerun after installing the package, and no data changed.
+- **2026-12-07: E1 progress at the last successful check (03:26 UTC).** Every judge except J7 (Qwen3-VL-8B-Thinking, 28/71 calls done) had finished; E2's chain was queued behind it. The small-tier summary (12-06 22:12 UTC) had already chosen J\* = J1-pixel. The figures printed during the run are in `outputs/stage_e_artifacts/judge_study_partial_recovered.md`:
+  - Thinking variants were 20–40× slower than Instruct variants of the same size and failed to parse far more often (4B-Thinking: 17/71 at 95.5 s/call; 4B-Instruct: 0/71 at 2.4 s/call).
+  - The five feature judges have identical accuracy by construction. Lighting uses the same pixel features for all of them, and removal has no human positives. So E1 shows a model-free clipping rule works on lighting, and says nothing about the embedding models.
+- **2026-12-07 to 12-09: GCP billing lost.** When checked on 12-09, billing on project `cs771-513220` was disabled and its education billing account showed as closed. The VM no longer appeared in the instance list, and no command or SSH worked.
+  - The exact time and cause weren't visible from the project: credits used up, or credits expired.
+  - A contributing cause on our side: the run chain did not stop the VM when it finished, and the schedule kept the VM up until 12-10. An idle L4 Spot VM keeps costing roughly $0.30/h plus disk. Future runs should end with `sudo poweroff` or a `gcloud compute instances stop`.
+  - **Lost or unreachable:** the E1 result files (`judge_study.csv/.json/.md`, `judge_study_calls.jsonl`, the figure), all E2 outputs, `config.json`. Nothing was copied off after 12-06.
+  - **Safe in Git:** the plan, all Stage E code, and the V reports.
+- **2026-12-10: stop rule applied.** E3 is cancelled. There is no freeze commit, no retrieved Gemini rating of any edited output, and no `results_stage_e.*`. Ashvin's recomputation and the shared-drive upload are cancelled.
+  - What is reported: V (verifiable from Git) and the partial E1 figures, labelled as copied from run logs and not recomputable.
+  - The team decides on 12-10 whether a short follow-up paragraph goes into the report; the draft is in `WHO_DOES_WHAT.md`.
+  - The Stage A–C result is unchanged.

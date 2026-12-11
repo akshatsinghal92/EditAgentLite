@@ -1,5 +1,7 @@
 # E1 judge study: partial results recovered from the run's terminal output
 
+> **Superseded (2026-12-11).** E1 was rerun to completion on 12-10/11 on a new VM, and the full result files are now in Git: `judge_study.md`, `.csv`, `.json`, `judge_study_calls.jsonl` and `fig_judge_accuracy_vs_cost.png` in this folder. The rerun reproduced every figure below. This file is kept as the record of the original, interrupted run. See `final/stage_e/STAGE_E_PLAN.md`, Run log, 2026-12-10/11.
+
 **Read this first.** The E1 result files (`judge_study.csv/.json/.md`, `judge_study_calls.jsonl`) are on the disk of the GCP VM `editagentlite-final`. The project lost billing between 12-07 and 12-09, so the VM can't be reached and the files couldn't be copied off. See `final/stage_e/STAGE_E_PLAN.md`, Run log.
 
 This file holds what was printed to the terminal while the run was in progress, copied without changes from the Claude Code session that ran it (Akshat's account). **Nobody can recompute these numbers from files in Git.** If the VM is ever recovered, replace this file with the real `judge_study.md`.

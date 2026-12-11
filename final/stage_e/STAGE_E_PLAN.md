@@ -269,3 +269,12 @@ Each entry is dated (UTC) and records what changed from the text above.
   - What is reported: V (verifiable from Git) and the partial E1 figures, labelled as copied from run logs and not recomputable.
   - The team decides on 12-10 whether a short follow-up paragraph goes into the report; the draft is in `WHO_DOES_WHAT.md`.
   - The Stage A–C result is unchanged.
+- **2026-12-10/11: E1 rerun to completion on a new VM (submission day).**
+  - Where and who: GCP project `qna-asehgal9` (Ashvin's), `g2-standard-8` with one L4, Spot, `asia-southeast1-b`. Started by Ashvin with Claude Code; Run 1 began about 18:05 UTC on 12-10, and `summarize` wrote the E1 files at 01:04 UTC on 12-11.
+  - Same code and inputs: `scripts/judge_study.py` and the two worker scripts are unchanged from `main`, and the inputs are the same 71 human-rated Stage C candidates.
+  - SigLIP first failed again, this time on a missing `protobuf` package. It was rerun alone after installing `sentencepiece` and `protobuf`, before `summarize`.
+  - Results are in `outputs/stage_e_artifacts/judge_study.{md,csv,json}`, `judge_study_calls.jsonl` and `fig_judge_accuracy_vs_cost.png`. They supersede `judge_study_partial_recovered.md`.
+  - **Reproduction:** every figure in the partial file is reproduced. That covers all balanced accuracies and parse-failure counts of J0–J1c, the J\* choice (`J1-pixel`), and the J2–J6 parse-failure counts (4, 42, 0, 17, 0). Only timings differ slightly, for example 4B-Thinking at 98.4 s per call against 95.5 s.
+  - **New:** J7 (8B-Thinking) finished with 10/71 parse failures at 82.7 s per call. The Qwen accuracies were computed for the first time. Balanced accuracy on first edits (n = 30): 2B-Instruct 0.652, 2B-Thinking 0.366, 4B-Instruct 0.587, **4B-Thinking (the Stage A–C judge) 0.295**, 8B-Instruct 0.652, 8B-Thinking 0.696, against 0.792 for J1-pixel.
+  - **Correction to the 12-07 entry:** "20–40× slower" holds for 4B (about 40×) and 8B (about 19×), but not for 2B (104.8 s against 14.7 s, about 7×). The correct range is 7–40×.
+  - The same Run 1 also ran the E2 dev steps, the Gemini dev ratings (Vertex AI, `qna-asehgal9`) and `dev-gate`. Gate G2 passed on the lighting rule only. These outputs are post-deadline and exploratory under the 12-06 decision, and they are **not** in this commit. Any E3 run from here is a post-deadline follow-up and is not part of the submitted project.

@@ -278,3 +278,17 @@ Each entry is dated (UTC) and records what changed from the text above.
   - **New:** J7 (8B-Thinking) finished with 10/71 parse failures at 82.7 s per call. The Qwen accuracies were computed for the first time. Balanced accuracy on first edits (n = 30): 2B-Instruct 0.652, 2B-Thinking 0.366, 4B-Instruct 0.587, **4B-Thinking (the Stage A–C judge) 0.295**, 8B-Instruct 0.652, 8B-Thinking 0.696, against 0.792 for J1-pixel.
   - **Correction to the 12-07 entry:** "20–40× slower" holds for 4B (about 40×) and 8B (about 19×), but not for 2B (104.8 s against 14.7 s, about 7×). The correct range is 7–40×.
   - The same Run 1 also ran the E2 dev steps, the Gemini dev ratings (Vertex AI, `qna-asehgal9`) and `dev-gate`. Gate G2 passed on the lighting rule only. These outputs are post-deadline and exploratory under the 12-06 decision, and they are **not** in this commit. Any E3 run from here is a post-deadline follow-up and is not part of the submitted project.
+- **2026-12-11: report updates allowed until 12-17, so E3 resumes. This commit is the Stage E freeze** (plan, E2 step 4). It is committed before the E3 draw.
+  - E2 dev ran in Run 1 (above) on the old 40 tasks:
+    - Florence-2-base boxed all 20 removal sources. Two boxes covered more than 50% of the image (`removal_0548_0` hard drive, `removal_0808_1` train), so those tasks are `unsupported_repair`. That leaves 36 BAGEL crop edits (2 margins), 72 pasted variants (2 feathers) and 40 gamma variants.
+    - Gemini dev ratings: 152 cards, 445 calls ok and 11 failed; 10 cards have fewer than 3 valid runs. These are tuning notes only, under the 12-06 "exploratory only" decision.
+  - **Gate G2: passed on the lighting rule.** Gamma repair succeeded on 16 lighting tasks against 10 for the first edit (+6; the rule needs at least +3). The removal rule failed: 2 crop-edit successes against 0 first-edit successes, where the rule needs at least 6 of 20.
+  - **Frozen in `final/stage_e/config.json`:**
+    - J\* = `J1-pixel`, with thresholds fit on the 71 human-rated + 152 Gemini-rated dev candidates;
+    - removal setting `m50_f05` (margin 0.5, feather 0.05);
+    - gamma 1.3 up, 0.87 down;
+    - grounding Florence-2-base;
+    - 30 tasks per category;
+    - rater `gemini-3.1-pro-preview`, prompt g2.
+  - **Rater backend:** the code now takes the Vertex project from `GOOGLE_CLOUD_PROJECT` (`stage_e_common.gemini_client`), and every call logs its backend. The model ID and prompt are unchanged; only the billing project changed, from `cs771-513220` to `qna-asehgal9`. The scripts in this commit are byte-identical to the copies that ran on the VM.
+  - Files: `config.json`, `cards_dev.csv`, `gemini_ratings_dev.csv`, `gemini_calls_dev.jsonl`, `gemini_calls_probe.jsonl` and `stage_e_calls.jsonl` (E2 tool calls) in `outputs/stage_e_artifacts/`.

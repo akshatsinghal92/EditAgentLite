@@ -7,6 +7,7 @@ outputs/stage_e/ (images, per-call records) and outputs/stage_e_artifacts/ (logs
 import csv
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -50,6 +51,22 @@ def removal_object(instruction):
         if index > 0:
             text = text[:index]
     return text.strip()
+
+
+def gemini_client():
+    """(client, backend). Vertex AI with Application Default Credentials, as on the VM.
+
+    Added 12-10 after the GCP billing loss: GOOGLE_CLOUD_PROJECT (e.g. from chtc/.env) selects
+    the Vertex project, so the same model runs under another billing account. Only when no
+    project is set and GEMINI_API_KEY is, the Gemini API is used instead. The model ID is
+    unchanged, and the backend (with the project) is logged with every call."""
+    from google import genai
+    project = os.environ.get("GOOGLE_CLOUD_PROJECT")
+    location = os.environ.get("GOOGLE_CLOUD_LOCATION", "global")
+    if not project and os.environ.get("GEMINI_API_KEY"):
+        return genai.Client(api_key=os.environ["GEMINI_API_KEY"]), "gemini-api"
+    project = project or "cs771-513220"
+    return genai.Client(vertexai=True, project=project, location=location), f"vertex:{project}"
 
 
 def write_csv(path, rows, fields=None):

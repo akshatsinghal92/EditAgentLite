@@ -1,0 +1,241 @@
+task_id,category,condition,selected_stage,edit_actions,note,check_label
+removal_0875_3,removal,one_shot,first,1,,
+removal_0875_3,removal,two_sample,first,2,,
+removal_0875_3,removal,repair_always,repair,2,,
+removal_0875_3,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0160_5,removal,one_shot,first,1,,
+removal_0160_5,removal,two_sample,second,2,,
+removal_0160_5,removal,repair_always,repair,2,,
+removal_0160_5,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0806_4,removal,one_shot,first,1,,
+removal_0806_4,removal,two_sample,second,2,,
+removal_0806_4,removal,repair_always,repair,2,,
+removal_0806_4,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0984_6,removal,one_shot,first,1,,
+removal_0984_6,removal,two_sample,second,2,,
+removal_0984_6,removal,repair_always,repair,2,,
+removal_0984_6,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0261_1,removal,one_shot,first,1,,
+removal_0261_1,removal,two_sample,second,2,,
+removal_0261_1,removal,repair_always,repair,2,,
+removal_0261_1,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0063_0,removal,one_shot,first,1,,
+removal_0063_0,removal,two_sample,first,2,,
+removal_0063_0,removal,repair_always,repair,2,,
+removal_0063_0,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0231_0,removal,one_shot,first,1,,
+removal_0231_0,removal,two_sample,first,2,,
+removal_0231_0,removal,repair_always,repair,2,,
+removal_0231_0,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0207_5,removal,one_shot,first,1,,
+removal_0207_5,removal,two_sample,second,2,,
+removal_0207_5,removal,repair_always,repair,2,,
+removal_0207_5,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0131_3,removal,one_shot,first,1,,
+removal_0131_3,removal,two_sample,second,2,,
+removal_0131_3,removal,repair_always,repair,2,,
+removal_0131_3,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0332_2,removal,one_shot,first,1,,
+removal_0332_2,removal,two_sample,first,2,,
+removal_0332_2,removal,repair_always,repair,2,,
+removal_0332_2,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0170_2,removal,one_shot,first,1,,
+removal_0170_2,removal,two_sample,second,2,,
+removal_0170_2,removal,repair_always,repair,2,,
+removal_0170_2,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0048_1,removal,one_shot,first,1,,
+removal_0048_1,removal,two_sample,second,2,,
+removal_0048_1,removal,repair_always,repair,2,,
+removal_0048_1,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0291_5,removal,one_shot,first,1,,
+removal_0291_5,removal,two_sample,second,2,,
+removal_0291_5,removal,repair_always,repair,2,,
+removal_0291_5,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0526_4,removal,one_shot,first,1,,
+removal_0526_4,removal,two_sample,first,2,,
+removal_0526_4,removal,repair_always,repair,2,,
+removal_0526_4,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0232_4,removal,one_shot,first,1,,
+removal_0232_4,removal,two_sample,second,2,,
+removal_0232_4,removal,repair_always,repair,2,,
+removal_0232_4,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_1286_0,removal,one_shot,first,1,,
+removal_1286_0,removal,two_sample,first,2,,
+removal_1286_0,removal,repair_always,repair,2,,
+removal_1286_0,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0360_5,removal,one_shot,first,1,,
+removal_0360_5,removal,two_sample,second,2,,
+removal_0360_5,removal,repair_always,first,1,unsupported_repair,
+removal_0360_5,removal,editagentlite_v2,first,1,unsupported_repair,unwanted_change
+removal_0242_0,removal,one_shot,first,1,,
+removal_0242_0,removal,two_sample,first,2,,
+removal_0242_0,removal,repair_always,repair,2,,
+removal_0242_0,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0064_0,removal,one_shot,first,1,,
+removal_0064_0,removal,two_sample,second,2,,
+removal_0064_0,removal,repair_always,repair,2,,
+removal_0064_0,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_1801_3,removal,one_shot,first,1,,
+removal_1801_3,removal,two_sample,second,2,,
+removal_1801_3,removal,repair_always,repair,2,,
+removal_1801_3,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0895_0,removal,one_shot,first,1,,
+removal_0895_0,removal,two_sample,second,2,,
+removal_0895_0,removal,repair_always,repair,2,,
+removal_0895_0,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0031_0,removal,one_shot,first,1,,
+removal_0031_0,removal,two_sample,second,2,,
+removal_0031_0,removal,repair_always,repair,2,,
+removal_0031_0,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0046_5,removal,one_shot,first,1,,
+removal_0046_5,removal,two_sample,second,2,,
+removal_0046_5,removal,repair_always,first,1,unsupported_repair,
+removal_0046_5,removal,editagentlite_v2,first,1,unsupported_repair,unwanted_change
+removal_0256_0,removal,one_shot,first,1,,
+removal_0256_0,removal,two_sample,first,2,,
+removal_0256_0,removal,repair_always,repair,2,,
+removal_0256_0,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0295_1,removal,one_shot,first,1,,
+removal_0295_1,removal,two_sample,first,2,,
+removal_0295_1,removal,repair_always,repair,2,,
+removal_0295_1,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0039_1,removal,one_shot,first,1,,
+removal_0039_1,removal,two_sample,second,2,,
+removal_0039_1,removal,repair_always,repair,2,,
+removal_0039_1,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0538_3,removal,one_shot,first,1,,
+removal_0538_3,removal,two_sample,second,2,,
+removal_0538_3,removal,repair_always,repair,2,,
+removal_0538_3,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0739_0,removal,one_shot,first,1,,
+removal_0739_0,removal,two_sample,first,2,,
+removal_0739_0,removal,repair_always,repair,2,,
+removal_0739_0,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0263_1,removal,one_shot,first,1,,
+removal_0263_1,removal,two_sample,first,2,,
+removal_0263_1,removal,repair_always,repair,2,,
+removal_0263_1,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+removal_0057_0,removal,one_shot,first,1,,
+removal_0057_0,removal,two_sample,second,2,,
+removal_0057_0,removal,repair_always,repair,2,,
+removal_0057_0,removal,editagentlite_v2,repair,2,repaired; picked repair,unwanted_change
+lighting_0312_4,lighting,one_shot,first,1,,
+lighting_0312_4,lighting,two_sample,first,2,,
+lighting_0312_4,lighting,repair_always,repair,2,,
+lighting_0312_4,lighting,editagentlite_v2,repair,2,repaired; picked repair,wrong_strength
+lighting_0461_0,lighting,one_shot,first,1,,
+lighting_0461_0,lighting,two_sample,first,2,,
+lighting_0461_0,lighting,repair_always,repair,2,,
+lighting_0461_0,lighting,editagentlite_v2,first,1,stop_pass,pass
+lighting_0165_4,lighting,one_shot,first,1,,
+lighting_0165_4,lighting,two_sample,first,2,,
+lighting_0165_4,lighting,repair_always,repair,2,,
+lighting_0165_4,lighting,editagentlite_v2,repair,2,repaired; picked repair,wrong_strength
+lighting_1113_5,lighting,one_shot,first,1,,
+lighting_1113_5,lighting,two_sample,second,2,,
+lighting_1113_5,lighting,repair_always,repair,2,,
+lighting_1113_5,lighting,editagentlite_v2,first,1,stop_pass,pass
+lighting_0372_5,lighting,one_shot,first,1,,
+lighting_0372_5,lighting,two_sample,first,2,,
+lighting_0372_5,lighting,repair_always,repair,2,,
+lighting_0372_5,lighting,editagentlite_v2,first,1,stop_pass,pass
+lighting_0247_4,lighting,one_shot,first,1,,
+lighting_0247_4,lighting,two_sample,second,2,,
+lighting_0247_4,lighting,repair_always,repair,2,,
+lighting_0247_4,lighting,editagentlite_v2,first,1,stop_pass,pass
+lighting_0055_0,lighting,one_shot,first,1,,
+lighting_0055_0,lighting,two_sample,first,2,,
+lighting_0055_0,lighting,repair_always,repair,2,,
+lighting_0055_0,lighting,editagentlite_v2,repair,2,repaired; picked repair,wrong_strength
+lighting_0367_4,lighting,one_shot,first,1,,
+lighting_0367_4,lighting,two_sample,first,2,,
+lighting_0367_4,lighting,repair_always,repair,2,,
+lighting_0367_4,lighting,editagentlite_v2,first,1,stop_pass,pass
+lighting_0296_6,lighting,one_shot,first,1,,
+lighting_0296_6,lighting,two_sample,second,2,,
+lighting_0296_6,lighting,repair_always,repair,2,,
+lighting_0296_6,lighting,editagentlite_v2,first,1,stop_pass,pass
+lighting_0049_3,lighting,one_shot,first,1,,
+lighting_0049_3,lighting,two_sample,first,2,,
+lighting_0049_3,lighting,repair_always,repair,2,,
+lighting_0049_3,lighting,editagentlite_v2,first,1,stop_pass,pass
+lighting_0233_1,lighting,one_shot,first,1,,
+lighting_0233_1,lighting,two_sample,first,2,,
+lighting_0233_1,lighting,repair_always,repair,2,,
+lighting_0233_1,lighting,editagentlite_v2,repair,2,repaired; picked repair,wrong_strength
+lighting_0499_3,lighting,one_shot,first,1,,
+lighting_0499_3,lighting,two_sample,first,2,,
+lighting_0499_3,lighting,repair_always,repair,2,,
+lighting_0499_3,lighting,editagentlite_v2,repair,2,repaired; picked repair,wrong_strength
+lighting_0216_5,lighting,one_shot,first,1,,
+lighting_0216_5,lighting,two_sample,first,2,,
+lighting_0216_5,lighting,repair_always,repair,2,,
+lighting_0216_5,lighting,editagentlite_v2,repair,2,repaired; picked repair,wrong_strength
+lighting_0420_6,lighting,one_shot,first,1,,
+lighting_0420_6,lighting,two_sample,second,2,,
+lighting_0420_6,lighting,repair_always,repair,2,,
+lighting_0420_6,lighting,editagentlite_v2,first,1,stop_pass,pass
+lighting_0136_0,lighting,one_shot,first,1,,
+lighting_0136_0,lighting,two_sample,first,2,,
+lighting_0136_0,lighting,repair_always,repair,2,,
+lighting_0136_0,lighting,editagentlite_v2,first,1,stop_pass,pass
+lighting_0846_3,lighting,one_shot,first,1,,
+lighting_0846_3,lighting,two_sample,first,2,,
+lighting_0846_3,lighting,repair_always,repair,2,,
+lighting_0846_3,lighting,editagentlite_v2,first,1,stop_pass,pass
+lighting_0168_5,lighting,one_shot,first,1,,
+lighting_0168_5,lighting,two_sample,second,2,,
+lighting_0168_5,lighting,repair_always,repair,2,,
+lighting_0168_5,lighting,editagentlite_v2,first,1,stop_pass,pass
+lighting_1338_5,lighting,one_shot,first,1,,
+lighting_1338_5,lighting,two_sample,second,2,,
+lighting_1338_5,lighting,repair_always,repair,2,,
+lighting_1338_5,lighting,editagentlite_v2,first,1,stop_pass,pass
+lighting_0460_7,lighting,one_shot,first,1,,
+lighting_0460_7,lighting,two_sample,first,2,,
+lighting_0460_7,lighting,repair_always,repair,2,,
+lighting_0460_7,lighting,editagentlite_v2,repair,2,repaired; picked repair,wrong_strength
+lighting_0503_6,lighting,one_shot,first,1,,
+lighting_0503_6,lighting,two_sample,second,2,,
+lighting_0503_6,lighting,repair_always,repair,2,,
+lighting_0503_6,lighting,editagentlite_v2,first,1,stop_pass,pass
+lighting_1005_3,lighting,one_shot,first,1,,
+lighting_1005_3,lighting,two_sample,first,2,,
+lighting_1005_3,lighting,repair_always,repair,2,,
+lighting_1005_3,lighting,editagentlite_v2,first,1,stop_pass,pass
+lighting_0429_4,lighting,one_shot,first,1,,
+lighting_0429_4,lighting,two_sample,first,2,,
+lighting_0429_4,lighting,repair_always,repair,2,,
+lighting_0429_4,lighting,editagentlite_v2,first,1,stop_pass,pass
+lighting_0307_2,lighting,one_shot,first,1,,
+lighting_0307_2,lighting,two_sample,first,2,,
+lighting_0307_2,lighting,repair_always,repair,2,,
+lighting_0307_2,lighting,editagentlite_v2,first,1,stop_pass,pass
+lighting_0010_2,lighting,one_shot,first,1,,
+lighting_0010_2,lighting,two_sample,first,2,,
+lighting_0010_2,lighting,repair_always,repair,2,,
+lighting_0010_2,lighting,editagentlite_v2,repair,2,repaired; picked repair,wrong_strength
+lighting_0458_2,lighting,one_shot,first,1,,
+lighting_0458_2,lighting,two_sample,first,2,,
+lighting_0458_2,lighting,repair_always,repair,2,,
+lighting_0458_2,lighting,editagentlite_v2,first,1,stop_pass,pass
+lighting_0238_2,lighting,one_shot,first,1,,
+lighting_0238_2,lighting,two_sample,first,2,,
+lighting_0238_2,lighting,repair_always,repair,2,,
+lighting_0238_2,lighting,editagentlite_v2,first,1,stop_pass,pass
+lighting_0037_2,lighting,one_shot,first,1,,
+lighting_0037_2,lighting,two_sample,first,2,,
+lighting_0037_2,lighting,repair_always,repair,2,,
+lighting_0037_2,lighting,editagentlite_v2,first,1,stop_pass,pass
+lighting_0034_3,lighting,one_shot,first,1,,
+lighting_0034_3,lighting,two_sample,first,2,,
+lighting_0034_3,lighting,repair_always,repair,2,,
+lighting_0034_3,lighting,editagentlite_v2,first,1,stop_pass,pass
+lighting_0018_4,lighting,one_shot,first,1,,
+lighting_0018_4,lighting,two_sample,first,2,,
+lighting_0018_4,lighting,repair_always,repair,2,,
+lighting_0018_4,lighting,editagentlite_v2,repair,2,repaired; picked repair,wrong_strength
+lighting_0580_4,lighting,one_shot,first,1,,
+lighting_0580_4,lighting,two_sample,first,2,,
+lighting_0580_4,lighting,repair_always,repair,2,,
+lighting_0580_4,lighting,editagentlite_v2,repair,2,repaired; picked repair,wrong_strength

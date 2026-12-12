@@ -1,0 +1,2320 @@
+{
+  "removal_0875_3": {
+    "task_id": "removal_0875_3",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.6231449842453003,
+        "seconds": 4.857,
+        "features": {
+          "s": -0.009678426099869788,
+          "e": 0.018880002200603485,
+          "sim": 0.6231449842453003,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.6015509963035583,
+        "seconds": 0.034,
+        "features": {
+          "s": -0.012739518061207603,
+          "e": 0.016760002821683884,
+          "sim": 0.6015509963035583,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "unwanted_change",
+        "score": 0.7153627276420593,
+        "seconds": 0.03,
+        "features": {
+          "s": -0.024875626302815798,
+          "e": 0.010040000081062317,
+          "sim": 0.7153627276420593,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0160_5": {
+    "task_id": "removal_0160_5",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.8274641633033752,
+        "seconds": 0.031,
+        "features": {
+          "s": -0.01281482727401533,
+          "e": 0.007188001647591591,
+          "sim": 0.8274641633033752,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.8279544711112976,
+        "seconds": 0.031,
+        "features": {
+          "s": -0.010970897996119031,
+          "e": 0.008959999307990074,
+          "sim": 0.8279544711112976,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "unwanted_change",
+        "score": 0.9525563716888428,
+        "seconds": 0.029,
+        "features": {
+          "s": 0.006650019369123515,
+          "e": 0.0003720000386238098,
+          "sim": 0.9525563716888428,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0806_4": {
+    "task_id": "removal_0806_4",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.8380843997001648,
+        "seconds": 0.03,
+        "features": {
+          "s": -0.017399225965909954,
+          "e": -0.02749999612569809,
+          "sim": 0.8380843997001648,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.8413553833961487,
+        "seconds": 0.03,
+        "features": {
+          "s": -0.013117131974177243,
+          "e": -0.017243996262550354,
+          "sim": 0.8413553833961487,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "unwanted_change",
+        "score": 0.9816408157348633,
+        "seconds": 0.029,
+        "features": {
+          "s": 0.008608581427570462,
+          "e": -0.0017279982566833496,
+          "sim": 0.9816408157348633,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0984_6": {
+    "task_id": "removal_0984_6",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.8067077398300171,
+        "seconds": 0.032,
+        "features": {
+          "s": -0.01606800841199182,
+          "e": 0.0,
+          "sim": 0.8067077398300171,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.8207182288169861,
+        "seconds": 0.032,
+        "features": {
+          "s": -0.011424316217733868,
+          "e": 0.0,
+          "sim": 0.8207182288169861,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "unwanted_change",
+        "score": 0.9815398454666138,
+        "seconds": 0.031,
+        "features": {
+          "s": 0.00046895051903097926,
+          "e": 0.0,
+          "sim": 0.9815398454666138,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0261_1": {
+    "task_id": "removal_0261_1",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.508724570274353,
+        "seconds": 0.031,
+        "features": {
+          "s": 0.00375980129614882,
+          "e": 0.0002119999990100041,
+          "sim": 0.508724570274353,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.5252669453620911,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.00729324809154232,
+          "e": 0.00011999999696854502,
+          "sim": 0.5252669453620911,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "unwanted_change",
+        "score": 0.8377951383590698,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.007036855935869375,
+          "e": 0.0003239999932702631,
+          "sim": 0.8377951383590698,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0063_0": {
+    "task_id": "removal_0063_0",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.8177029490470886,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.003511690158946771,
+          "e": 0.020500000566244125,
+          "sim": 0.8177029490470886,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.7860275506973267,
+        "seconds": 0.031,
+        "features": {
+          "s": -0.07878870587407995,
+          "e": 0.03681599721312523,
+          "sim": 0.7860275506973267,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "unwanted_change",
+        "score": 0.9523850679397583,
+        "seconds": 0.029,
+        "features": {
+          "s": 0.030113994658997723,
+          "e": 0.03585599735379219,
+          "sim": 0.9523850679397583,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0231_0": {
+    "task_id": "removal_0231_0",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.8455411195755005,
+        "seconds": 0.03,
+        "features": {
+          "s": -0.054559597592867874,
+          "e": 0.09661999344825745,
+          "sim": 0.8455411195755005,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.8402321934700012,
+        "seconds": 0.031,
+        "features": {
+          "s": -0.07108964981641838,
+          "e": 0.08433598279953003,
+          "sim": 0.8402321934700012,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "unwanted_change",
+        "score": 0.892357349395752,
+        "seconds": 0.033,
+        "features": {
+          "s": -0.05452566062917701,
+          "e": 0.0285319983959198,
+          "sim": 0.892357349395752,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0207_5": {
+    "task_id": "removal_0207_5",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.7569774985313416,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.0053954543048163085,
+          "e": 0.0,
+          "sim": 0.7569774985313416,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.7653266191482544,
+        "seconds": 0.028,
+        "features": {
+          "s": 0.003917015568515568,
+          "e": 0.0,
+          "sim": 0.7653266191482544,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.9994208812713623,
+        "seconds": 0.026,
+        "features": {
+          "s": 9.019677685402042e-05,
+          "e": 0.0,
+          "sim": 0.9994208812713623,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0131_3": {
+    "task_id": "removal_0131_3",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.534999668598175,
+        "seconds": 0.032,
+        "features": {
+          "s": -0.04275602961700961,
+          "e": -0.0008000000270840246,
+          "sim": 0.534999668598175,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.5518032312393188,
+        "seconds": 0.033,
+        "features": {
+          "s": -0.037794531892869306,
+          "e": -0.0004480000352486968,
+          "sim": 0.5518032312393188,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "unwanted_change",
+        "score": 0.8174907565116882,
+        "seconds": 0.031,
+        "features": {
+          "s": -0.01452711802092307,
+          "e": 0.042259998561348766,
+          "sim": 0.8174907565116882,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0332_2": {
+    "task_id": "removal_0332_2",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.46107685565948486,
+        "seconds": 0.034,
+        "features": {
+          "s": -0.004785387832960782,
+          "e": 0.05031999945640564,
+          "sim": 0.46107685565948486,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.4430898427963257,
+        "seconds": 0.033,
+        "features": {
+          "s": -0.023681415500900707,
+          "e": 0.04058799892663956,
+          "sim": 0.4430898427963257,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.9982203841209412,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.00033162192149698277,
+          "e": 0.0003559999167919159,
+          "sim": 0.9982203841209412,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0170_2": {
+    "task_id": "removal_0170_2",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.662307858467102,
+        "seconds": 0.033,
+        "features": {
+          "s": 0.011051228227792836,
+          "e": 0.0006639999919570982,
+          "sim": 0.662307858467102,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.6840376257896423,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.010553314611795286,
+          "e": 0.0011360000353306532,
+          "sim": 0.6840376257896423,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.9991713166236877,
+        "seconds": 0.032,
+        "features": {
+          "s": -6.124361517966682e-05,
+          "e": 0.0,
+          "sim": 0.9991713166236877,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0048_1": {
+    "task_id": "removal_0048_1",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.6283696293830872,
+        "seconds": 0.034,
+        "features": {
+          "s": -0.03197318687320237,
+          "e": 0.013943999772891402,
+          "sim": 0.6283696293830872,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.6447464823722839,
+        "seconds": 0.034,
+        "features": {
+          "s": -0.035361727776947585,
+          "e": 0.010220000287517905,
+          "sim": 0.6447464823722839,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "unwanted_change",
+        "score": 0.9167876243591309,
+        "seconds": 0.032,
+        "features": {
+          "s": -0.03495196053901349,
+          "e": 0.0046439997386187315,
+          "sim": 0.9167876243591309,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0291_5": {
+    "task_id": "removal_0291_5",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.7653707265853882,
+        "seconds": 0.033,
+        "features": {
+          "s": -0.013539140577220658,
+          "e": 0.009416000393684953,
+          "sim": 0.7653707265853882,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.7849900126457214,
+        "seconds": 0.033,
+        "features": {
+          "s": -0.022677827993804696,
+          "e": 0.001467999943997711,
+          "sim": 0.7849900126457214,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "unwanted_change",
+        "score": 0.9899401068687439,
+        "seconds": 0.032,
+        "features": {
+          "s": -0.006924672193614541,
+          "e": -0.00037599999632220715,
+          "sim": 0.9899401068687439,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0526_4": {
+    "task_id": "removal_0526_4",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.811558187007904,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.0020554861965873528,
+          "e": 0.0,
+          "sim": 0.811558187007904,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.8094270825386047,
+        "seconds": 0.032,
+        "features": {
+          "s": -0.006688235042945136,
+          "e": 0.0,
+          "sim": 0.8094270825386047,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "unwanted_change",
+        "score": 0.972617506980896,
+        "seconds": 0.031,
+        "features": {
+          "s": 0.015918712785110832,
+          "e": 0.00018000000272877514,
+          "sim": 0.972617506980896,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0232_4": {
+    "task_id": "removal_0232_4",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.7506147027015686,
+        "seconds": 0.032,
+        "features": {
+          "s": -0.0018906205816128846,
+          "e": 0.0047920000506564975,
+          "sim": 0.7506147027015686,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.776964545249939,
+        "seconds": 0.032,
+        "features": {
+          "s": -0.03722033607133602,
+          "e": 0.004275999846868217,
+          "sim": 0.776964545249939,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "unwanted_change",
+        "score": 0.9641485214233398,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.007682938035084599,
+          "e": 5.9999991208314896e-05,
+          "sim": 0.9641485214233398,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_1286_0": {
+    "task_id": "removal_1286_0",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.7314947247505188,
+        "seconds": 0.033,
+        "features": {
+          "s": -0.024794824160026714,
+          "e": 0.02573200035840273,
+          "sim": 0.7314947247505188,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.6878988742828369,
+        "seconds": 0.032,
+        "features": {
+          "s": -0.018096273949926227,
+          "e": 0.070120002143085,
+          "sim": 0.6878988742828369,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "unwanted_change",
+        "score": 0.9635396003723145,
+        "seconds": 0.03,
+        "features": {
+          "s": -0.009925621937185505,
+          "e": 8.799973875284195e-05,
+          "sim": 0.9635396003723145,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0360_5": {
+    "task_id": "removal_0360_5",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.6858268976211548,
+        "seconds": 0.031,
+        "features": {
+          "s": 0.017072625030763854,
+          "e": -0.014136001467704773,
+          "sim": 0.6858268976211548,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.6983749866485596,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.016171088279886496,
+          "e": -0.0187159925699234,
+          "sim": 0.6983749866485596,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0242_0": {
+    "task_id": "removal_0242_0",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.6595575213432312,
+        "seconds": 0.031,
+        "features": {
+          "s": -0.08658564245468442,
+          "e": 0.00011999999696854502,
+          "sim": 0.6595575213432312,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.651931881904602,
+        "seconds": 0.031,
+        "features": {
+          "s": -0.08608808038607983,
+          "e": 0.0010999999940395355,
+          "sim": 0.651931881904602,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "unwanted_change",
+        "score": 0.9134540557861328,
+        "seconds": 0.03,
+        "features": {
+          "s": -0.10086597716456008,
+          "e": 0.0,
+          "sim": 0.9134540557861328,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0064_0": {
+    "task_id": "removal_0064_0",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.8489678502082825,
+        "seconds": 0.031,
+        "features": {
+          "s": -0.01790139779655456,
+          "e": -0.00016000001050997525,
+          "sim": 0.8489678502082825,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.8558540940284729,
+        "seconds": 0.031,
+        "features": {
+          "s": -0.016987776221343114,
+          "e": -0.00015600000915583223,
+          "sim": 0.8558540940284729,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "unwanted_change",
+        "score": 0.9603164792060852,
+        "seconds": 0.029,
+        "features": {
+          "s": -0.010943355148885003,
+          "e": -4.0000013541430235e-06,
+          "sim": 0.9603164792060852,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_1801_3": {
+    "task_id": "removal_1801_3",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.8190017938613892,
+        "seconds": 0.028,
+        "features": {
+          "s": 0.004610034949775106,
+          "e": 4.400000034365803e-05,
+          "sim": 0.8190017938613892,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.8214125037193298,
+        "seconds": 0.028,
+        "features": {
+          "s": 0.0005851575807766146,
+          "e": 0.00010800000018207356,
+          "sim": 0.8214125037193298,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "unwanted_change",
+        "score": 0.9800398349761963,
+        "seconds": 0.026,
+        "features": {
+          "s": -0.0008613009009220727,
+          "e": 0.0,
+          "sim": 0.9800398349761963,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0895_0": {
+    "task_id": "removal_0895_0",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.7065842747688293,
+        "seconds": 0.033,
+        "features": {
+          "s": -0.06836230022712932,
+          "e": 0.022184000808920246,
+          "sim": 0.7065842747688293,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.735751211643219,
+        "seconds": 0.033,
+        "features": {
+          "s": -0.08166755809825042,
+          "e": 0.024632000822748523,
+          "sim": 0.735751211643219,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "unwanted_change",
+        "score": 0.9009974598884583,
+        "seconds": 0.032,
+        "features": {
+          "s": -0.059543455192084094,
+          "e": 0.0015320000165957026,
+          "sim": 0.9009974598884583,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0031_0": {
+    "task_id": "removal_0031_0",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.645344614982605,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.05435207667049054,
+          "e": -0.05657200329005718,
+          "sim": 0.645344614982605,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.6601081490516663,
+        "seconds": 0.033,
+        "features": {
+          "s": 0.056468640969397896,
+          "e": -0.04488000273704529,
+          "sim": 0.6601081490516663,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "unwanted_change",
+        "score": 0.8873118758201599,
+        "seconds": 0.031,
+        "features": {
+          "s": 0.08662125864976329,
+          "e": 0.06854799389839172,
+          "sim": 0.8873118758201599,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0046_5": {
+    "task_id": "removal_0046_5",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.7836000323295593,
+        "seconds": 0.033,
+        "features": {
+          "s": -0.05996060507425403,
+          "e": -0.19087600708007812,
+          "sim": 0.7836000323295593,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.7977198958396912,
+        "seconds": 0.03,
+        "features": {
+          "s": -0.03839076838013829,
+          "e": 0.029208004474639893,
+          "sim": 0.7977198958396912,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0256_0": {
+    "task_id": "removal_0256_0",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.855848491191864,
+        "seconds": 0.032,
+        "features": {
+          "s": -0.029438714812429625,
+          "e": 0.03062000870704651,
+          "sim": 0.855848491191864,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.8506412506103516,
+        "seconds": 0.032,
+        "features": {
+          "s": -0.05526868917209823,
+          "e": 0.026583999395370483,
+          "sim": 0.8506412506103516,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.9911947846412659,
+        "seconds": 0.031,
+        "features": {
+          "s": -0.0011942585500970546,
+          "e": 4.400312900543213e-05,
+          "sim": 0.9911947846412659,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0295_1": {
+    "task_id": "removal_0295_1",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.7112348675727844,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.007972699438705207,
+          "e": 0.014967999421060085,
+          "sim": 0.7112348675727844,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.7031556367874146,
+        "seconds": 0.033,
+        "features": {
+          "s": 0.008672905144122198,
+          "e": 0.00748400017619133,
+          "sim": 0.7031556367874146,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "unwanted_change",
+        "score": 0.9789246916770935,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.008783146117220761,
+          "e": 0.0001960000954568386,
+          "sim": 0.9789246916770935,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0039_1": {
+    "task_id": "removal_0039_1",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.6959047913551331,
+        "seconds": 0.033,
+        "features": {
+          "s": -0.002160885939377813,
+          "e": 0.003200000151991844,
+          "sim": 0.6959047913551331,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.7086262702941895,
+        "seconds": 0.034,
+        "features": {
+          "s": -0.004700991576837465,
+          "e": 0.001104000024497509,
+          "sim": 0.7086262702941895,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "unwanted_change",
+        "score": 0.9797923564910889,
+        "seconds": 0.032,
+        "features": {
+          "s": -0.006676030778412293,
+          "e": -0.000295999925583601,
+          "sim": 0.9797923564910889,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0538_3": {
+    "task_id": "removal_0538_3",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.7603639960289001,
+        "seconds": 0.034,
+        "features": {
+          "s": -0.015362992463300383,
+          "e": -0.00014000000010128133,
+          "sim": 0.7603639960289001,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.7973006367683411,
+        "seconds": 0.034,
+        "features": {
+          "s": -0.01414607081659092,
+          "e": -3.599999763537198e-05,
+          "sim": 0.7973006367683411,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "unwanted_change",
+        "score": 0.9725899696350098,
+        "seconds": 0.033,
+        "features": {
+          "s": -0.016284659703820044,
+          "e": 4.8000001697801054e-05,
+          "sim": 0.9725899696350098,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0739_0": {
+    "task_id": "removal_0739_0",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.7438252568244934,
+        "seconds": 0.032,
+        "features": {
+          "s": -0.04392709079341698,
+          "e": 0.008975999429821968,
+          "sim": 0.7438252568244934,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.7413822412490845,
+        "seconds": 0.033,
+        "features": {
+          "s": -0.04114029306790794,
+          "e": 0.008144000545144081,
+          "sim": 0.7413822412490845,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "unwanted_change",
+        "score": 0.9141889810562134,
+        "seconds": 0.031,
+        "features": {
+          "s": -0.04450364493190193,
+          "e": 0.008123999461531639,
+          "sim": 0.9141889810562134,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0263_1": {
+    "task_id": "removal_0263_1",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.8430054783821106,
+        "seconds": 0.033,
+        "features": {
+          "s": -0.011928436610618971,
+          "e": 0.007219999795779586,
+          "sim": 0.8430054783821106,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.8264287710189819,
+        "seconds": 0.033,
+        "features": {
+          "s": -0.00748560210057971,
+          "e": 0.022443999303504825,
+          "sim": 0.8264287710189819,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "unwanted_change",
+        "score": 0.9884593486785889,
+        "seconds": 0.031,
+        "features": {
+          "s": -0.0007402729951486625,
+          "e": 1.1999858543276787e-05,
+          "sim": 0.9884593486785889,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "removal_0057_0": {
+    "task_id": "removal_0057_0",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "unwanted_change",
+        "score": 0.7448996305465698,
+        "seconds": 0.032,
+        "features": {
+          "s": -0.002588923131837543,
+          "e": 0.0006199999843374826,
+          "sim": 0.7448996305465698,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "unwanted_change",
+        "score": 0.7506821155548096,
+        "seconds": 0.031,
+        "features": {
+          "s": -0.0003951752654939789,
+          "e": 0.002396000003500376,
+          "sim": 0.7506821155548096,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.9971820116043091,
+        "seconds": 0.028,
+        "features": {
+          "s": -0.00027290222619218586,
+          "e": 0.0,
+          "sim": 0.9971820116043091,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0312_4": {
+    "task_id": "lighting_0312_4",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "wrong_strength",
+        "score": -0.13587598036974669,
+        "seconds": 0.029,
+        "features": {
+          "s": 0.21022470347267116,
+          "e": 0.2895399881526828,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "wrong_strength",
+        "score": -0.41679597925394773,
+        "seconds": 0.028,
+        "features": {
+          "s": 0.3055841266311446,
+          "e": 0.5704599870368838,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.010553383789264487,
+        "seconds": 0.028,
+        "features": {
+          "s": 0.10392765203237826,
+          "e": 0.0012720003724098206,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0461_0": {
+    "task_id": "lighting_0461_0",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "pass",
+        "score": 0.03647200780687854,
+        "seconds": 0.031,
+        "features": {
+          "s": 0.21819316401210154,
+          "e": 0.11719199997605756,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "wrong_strength",
+        "score": -0.12350800615968183,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.3168080122519085,
+          "e": 0.2771720139426179,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.09801355296595181,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.19138782120906558,
+          "e": 0.00010000000474974513,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0165_4": {
+    "task_id": "lighting_0165_4",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "wrong_strength",
+        "score": -0.04169598873704672,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.20054797579171751,
+          "e": 0.19535999651998281,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "wrong_strength",
+        "score": -0.13511199411004782,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.3024852954879273,
+          "e": 0.2887760018929839,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.056559486746335694,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.14993375498944947,
+          "e": 0.0027199992910027504,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_1113_5": {
+    "task_id": "lighting_1113_5",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "pass",
+        "score": 0.13374588974543478,
+        "seconds": 0.031,
+        "features": {
+          "s": 0.22712015798854854,
+          "e": 3.199999991920777e-05,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "pass",
+        "score": 0.15355200778139988,
+        "seconds": 0.031,
+        "features": {
+          "s": 0.43687867596414154,
+          "e": 0.00011200000153621659,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "incomplete_edit",
+        "score": -0.02227624564216947,
+        "seconds": 0.029,
+        "features": {
+          "s": 0.0710980226009443,
+          "e": 0.00011200000153621659,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0372_5": {
+    "task_id": "lighting_0372_5",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "pass",
+        "score": 0.12689713401824515,
+        "seconds": 0.027,
+        "features": {
+          "s": 0.2202714022613589,
+          "e": 0.020035999594256282,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "wrong_strength",
+        "score": -0.02442799392156303,
+        "seconds": 0.026,
+        "features": {
+          "s": 0.3606878001538159,
+          "e": 0.17809200170449913,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.03334041731019509,
+        "seconds": 0.026,
+        "features": {
+          "s": 0.12671468555330886,
+          "e": 0.00015199999324977398,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0247_4": {
+    "task_id": "lighting_0247_4",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "pass",
+        "score": 0.13533467907049757,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.22870894731361135,
+          "e": 0.008727999404072762,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "pass",
+        "score": 0.1361640077084303,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.43901457716556663,
+          "e": 0.017500000074505806,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.017573653340379095,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.11094792158349287,
+          "e": 0.017500000074505806,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0055_0": {
+    "task_id": "lighting_0055_0",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "wrong_strength",
+        "score": -0.08236397802829742,
+        "seconds": 0.029,
+        "features": {
+          "s": 0.1592209859784568,
+          "e": 0.23602798581123352,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "wrong_strength",
+        "score": -0.15784798562526703,
+        "seconds": 0.029,
+        "features": {
+          "s": 0.22561024740592342,
+          "e": 0.3115119934082031,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.025729417197149926,
+        "seconds": 0.028,
+        "features": {
+          "s": 0.1191036854402637,
+          "e": 0.022999994456768036,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0367_4": {
+    "task_id": "lighting_0367_4",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "pass",
+        "score": 0.09154646192436457,
+        "seconds": 0.029,
+        "features": {
+          "s": 0.18492073016747834,
+          "e": 0.05076400190591812,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "pass",
+        "score": 0.02968401461839676,
+        "seconds": 0.029,
+        "features": {
+          "s": 0.3012311836818288,
+          "e": 0.12397999316453934,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.1002201593870241,
+        "seconds": 0.028,
+        "features": {
+          "s": 0.19359442763013787,
+          "e": 0.003231998533010483,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0296_6": {
+    "task_id": "lighting_0296_6",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "pass",
+        "score": 0.13364384879217622,
+        "seconds": 0.033,
+        "features": {
+          "s": 0.22701811703528998,
+          "e": 0.0005520000195247121,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "pass",
+        "score": 0.1519760077862884,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.43653281939623567,
+          "e": 0.0016879999966477044,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "incomplete_edit",
+        "score": -0.006604862435489772,
+        "seconds": 0.031,
+        "features": {
+          "s": 0.086769405807624,
+          "e": 0.0016879999966477044,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0049_3": {
+    "task_id": "lighting_0049_3",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "pass",
+        "score": 0.0923640076071024,
+        "seconds": 0.031,
+        "features": {
+          "s": 0.19998174360048554,
+          "e": 0.0613000001758337,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "pass",
+        "score": 0.03653600998222828,
+        "seconds": 0.031,
+        "features": {
+          "s": 0.3237031356967961,
+          "e": 0.11712799780070782,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.1012819154827994,
+        "seconds": 0.029,
+        "features": {
+          "s": 0.19465618372591317,
+          "e": 0.00323600135743618,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0233_1": {
+    "task_id": "lighting_0233_1",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "wrong_strength",
+        "score": -0.09649199992418289,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.19569227499037706,
+          "e": 0.250156007707119,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "wrong_strength",
+        "score": -0.21190399676561356,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.2962789355850263,
+          "e": 0.36556800454854965,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.027247721060329813,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.12062198930344359,
+          "e": 0.00321199931204319,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0499_3": {
+    "task_id": "lighting_0499_3",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "wrong_strength",
+        "score": -0.00975199043750763,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.18111322822519985,
+          "e": 0.16341599822044373,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "wrong_strength",
+        "score": -0.0814719945192337,
+        "seconds": 0.031,
+        "features": {
+          "s": 0.2761055618073229,
+          "e": 0.2351360023021698,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.033369310949416045,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.12674357919252982,
+          "e": 0.02602800726890564,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0216_5": {
+    "task_id": "lighting_0216_5",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "wrong_strength",
+        "score": -0.1828639824552738,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.21346249551939708,
+          "e": 0.3365279902382099,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "wrong_strength",
+        "score": -0.3358039875192844,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.32736224929028157,
+          "e": 0.4894679953022205,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.08055422731458146,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.17392849555769524,
+          "e": 4.000000444648322e-06,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0420_6": {
+    "task_id": "lighting_0420_6",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "pass",
+        "score": 0.13599990741232254,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.22937417565543633,
+          "e": 0.0005080000046291389,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "pass",
+        "score": 0.1512320077381446,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.439915503726168,
+          "e": 0.0024320000447914936,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.04621595032650082,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.1395902185696146,
+          "e": 0.0024320000447914936,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0136_0": {
+    "task_id": "lighting_0136_0",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "pass",
+        "score": 0.10835600835707737,
+        "seconds": 0.033,
+        "features": {
+          "s": 0.21648635214791023,
+          "e": 0.045307999425858725,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "pass",
+        "score": 0.045716004497080576,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.35398143748626915,
+          "e": 0.10794800328585552,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.15362400779122254,
+        "seconds": 0.031,
+        "features": {
+          "s": 0.2702177592414901,
+          "e": 3.999999171355739e-05,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0846_3": {
+    "task_id": "lighting_0846_3",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "pass",
+        "score": 0.015364006161689758,
+        "seconds": 0.031,
+        "features": {
+          "s": 0.19560944743056502,
+          "e": 0.13830000162124634,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "wrong_strength",
+        "score": -0.05431199073791504,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.3020949727470019,
+          "e": 0.20797599852085114,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.08881151637838765,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.18218578462150142,
+          "e": 0.004451999440789223,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0168_5": {
+    "task_id": "lighting_0168_5",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "pass",
+        "score": 0.13279315538533093,
+        "seconds": 0.029,
+        "features": {
+          "s": 0.22616742362844472,
+          "e": 0.0009480000007897615,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "pass",
+        "score": 0.15195600781589746,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.4353416716363425,
+          "e": 0.0017079999670386314,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "incomplete_edit",
+        "score": -0.04469852206277075,
+        "seconds": 0.028,
+        "features": {
+          "s": 0.048675746180343024,
+          "e": 0.0017079999670386314,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_1338_5": {
+    "task_id": "lighting_1338_5",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "pass",
+        "score": 0.13419039575567698,
+        "seconds": 0.027,
+        "features": {
+          "s": 0.22756466399879074,
+          "e": 0.0028840000741183758,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "pass",
+        "score": 0.14545200765132904,
+        "seconds": 0.027,
+        "features": {
+          "s": 0.43724217748469024,
+          "e": 0.008212000131607056,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "incomplete_edit",
+        "score": -0.01838244286920955,
+        "seconds": 0.025,
+        "features": {
+          "s": 0.07499182537390423,
+          "e": 0.008212000131607056,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0460_7": {
+    "task_id": "lighting_0460_7",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "wrong_strength",
+        "score": -0.04042799398303032,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.20342371824808067,
+          "e": 0.19409200176596642,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "wrong_strength",
+        "score": -0.1495799981057644,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.3029730100086292,
+          "e": 0.3032440058887005,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.06132559642608014,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.15469986466919391,
+          "e": 0.003120000474154949,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0503_6": {
+    "task_id": "lighting_0503_6",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "pass",
+        "score": 0.13331306745469385,
+        "seconds": 0.031,
+        "features": {
+          "s": 0.22668733569780763,
+          "e": 0.004212000407278538,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "pass",
+        "score": 0.14528000727295876,
+        "seconds": 0.031,
+        "features": {
+          "s": 0.4360928361940694,
+          "e": 0.00838400050997734,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "incomplete_edit",
+        "score": -0.023680231256053827,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.06969403698705995,
+          "e": 0.00838400050997734,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_1005_3": {
+    "task_id": "lighting_1005_3",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "pass",
+        "score": 0.01587200164794922,
+        "seconds": 0.031,
+        "features": {
+          "s": 0.16223508321399321,
+          "e": 0.13779200613498688,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "wrong_strength",
+        "score": -0.04617998003959656,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.25569897736120706,
+          "e": 0.19984398782253265,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.040818636184417126,
+        "seconds": 0.029,
+        "features": {
+          "s": 0.1341929044275309,
+          "e": 0.010155990719795227,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0429_4": {
+    "task_id": "lighting_0429_4",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "pass",
+        "score": 0.06746400706470013,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.1982912006054487,
+          "e": 0.08620000071823597,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "wrong_strength",
+        "score": -0.07236399687826633,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.3115929799984213,
+          "e": 0.22602800466120243,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.04690806423156606,
+        "seconds": 0.029,
+        "features": {
+          "s": 0.14028233247467983,
+          "e": 0.003375999629497528,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0307_2": {
+    "task_id": "lighting_0307_2",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "pass",
+        "score": 0.12427051538380669,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.21764478362692047,
+          "e": 0.008119999634800479,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "pass",
+        "score": 0.12217600902658887,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.3627733376559949,
+          "e": 0.031487998756347224,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.1534920077829156,
+        "seconds": 0.031,
+        "features": {
+          "s": 0.2686644089036008,
+          "e": 0.0001720000000204891,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0010_2": {
+    "task_id": "lighting_0010_2",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "wrong_strength",
+        "score": -0.02500799484550953,
+        "seconds": 0.031,
+        "features": {
+          "s": 0.19527845251057374,
+          "e": 0.17867200262844563,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "wrong_strength",
+        "score": -0.12366397865116596,
+        "seconds": 0.032,
+        "features": {
+          "s": 0.30418368775406285,
+          "e": 0.27732798643410206,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.06579432703673026,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.15916859527984403,
+          "e": 0.007487999275326729,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0458_2": {
+    "task_id": "lighting_0458_2",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "pass",
+        "score": 0.11433197505822491,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.2077062433013387,
+          "e": 0.037828000262379646,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "pass",
+        "score": 0.07692801021039486,
+        "seconds": 0.031,
+        "features": {
+          "s": 0.3400684733106424,
+          "e": 0.07673599757254124,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.08653493747064671,
+        "seconds": 0.029,
+        "features": {
+          "s": 0.17990920571376048,
+          "e": 0.0013440009206533432,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0238_2": {
+    "task_id": "lighting_0238_2",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "pass",
+        "score": 0.12478373304972191,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.2181580012928357,
+          "e": 0.012919999549922068,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "pass",
+        "score": 0.12003200884646503,
+        "seconds": 0.029,
+        "features": {
+          "s": 0.3639706583378932,
+          "e": 0.033631998936471064,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.1536320077793789,
+        "seconds": 0.028,
+        "features": {
+          "s": 0.2824072462752421,
+          "e": 3.2000003557186574e-05,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0037_2": {
+    "task_id": "lighting_0037_2",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "pass",
+        "score": 0.12252243407546852,
+        "seconds": 0.026,
+        "features": {
+          "s": 0.2158967023185823,
+          "e": 0.02253600029507652,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "wrong_strength",
+        "score": -0.0049479976878501475,
+        "seconds": 0.026,
+        "features": {
+          "s": 0.3473259943116374,
+          "e": 0.15861200547078624,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.09899511192390655,
+        "seconds": 0.025,
+        "features": {
+          "s": 0.19236938016702032,
+          "e": 0.0003440000000409782,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0034_3": {
+    "task_id": "lighting_0034_3",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "pass",
+        "score": 0.05024646562058073,
+        "seconds": 0.031,
+        "features": {
+          "s": 0.1436207338636945,
+          "e": 0.0856199860572815,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "wrong_strength",
+        "score": -0.23040397465229034,
+        "seconds": 0.03,
+        "features": {
+          "s": 0.21483579101538008,
+          "e": 0.38406798243522644,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "incomplete_edit",
+        "score": -0.004182882066004395,
+        "seconds": 0.029,
+        "features": {
+          "s": 0.08919138617710938,
+          "e": 0.003403991460800171,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0018_4": {
+    "task_id": "lighting_0018_4",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "wrong_strength",
+        "score": -0.06929199700243771,
+        "seconds": 0.031,
+        "features": {
+          "s": 0.2048040015834579,
+          "e": 0.2229560047853738,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "wrong_strength",
+        "score": -0.1803920001257211,
+        "seconds": 0.031,
+        "features": {
+          "s": 0.30940502532576925,
+          "e": 0.3340560079086572,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.05601323537624507,
+        "seconds": 0.029,
+        "features": {
+          "s": 0.14938750361935885,
+          "e": 0.00114799989387393,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  },
+  "lighting_0580_4": {
+    "task_id": "lighting_0580_4",
+    "judge": "J1-pixel",
+    "roles": {
+      "first": {
+        "label": "wrong_strength",
+        "score": -0.0687799904262647,
+        "seconds": 0.028,
+        "features": {
+          "s": 0.21268086760737576,
+          "e": 0.2224439982092008,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "second": {
+        "label": "wrong_strength",
+        "score": -0.3460559699451551,
+        "seconds": 0.027,
+        "features": {
+          "s": 0.3212604012615669,
+          "e": 0.4997199777280912,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      },
+      "repair": {
+        "label": "pass",
+        "score": 0.00877920456168306,
+        "seconds": 0.027,
+        "features": {
+          "s": 0.10215347280479684,
+          "e": 0.0005959999980404973,
+          "sim": 0.0,
+          "drop": 0.0
+        }
+      }
+    }
+  }
+}

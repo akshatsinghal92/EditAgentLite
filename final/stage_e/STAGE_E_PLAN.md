@@ -298,3 +298,32 @@ Each entry is dated (UTC) and records what changed from the text above.
   - Manifest: **30 removal + 30 lighting**, 60 unique sources, none shared with the old 40 tasks. Files: `final/stage_e/screening_worksheet.csv`, `screening_decisions.csv`, `screening_log.csv`, `manifest.csv`.
   - The optional J5 secondary run is not implemented in `stage_e_run.py` and is dropped, as the schedule allowed. The human spot check is not run, per the 12-06 decision.
   - Next: `test --stage all` (edits, grounding, repair, J\* judge, assembly, cards), then Gemini test ratings, then `test --stage analyze`. Every E3 number is exploratory and rated by a model that failed validation V.
+- **2026-12-12: E3 test run (Run 2) completed in one pass.**
+  - Started at about 07:00 UTC on the same VM, from the commit above, with `config.json` unchanged. The chain was `test --stage all`, then `gemini_rater.py --tag test`, then `test --stage analyze`. It finished and powered the VM off at 08:38 UTC (`guestTerminate`, not a preemption). There were no tracebacks in `run2.log`, and every BAGEL, Florence and repair job reported `ok`.
+  - Outputs: 240 condition rows (60 tasks × 4 conditions) and 178 test cards.
+  - Gemini test ratings: 534 calls, 518 ok and 16 failed. 16 cards have fewer than 3 valid runs.
+  - **Results (rated by Gemini, exploratory only; the rater failed validation V):**
+
+    | Condition | Removal | Lighting | All | Mean actions |
+    | --- | --- | --- | --- | --- |
+    | one_shot | 0/30 | 12/30 | 12/60 | 1.0 |
+    | two_sample | 0/30 | 13/30 | 13/60 | 2.0 |
+    | repair_always | 8/30 | 16/30 | 24/60 | 1.97 |
+    | editagentlite_v2 | 8/30 | 15/30 | 23/60 | 1.63 |
+    | oracle (best of first, second and repair) | 8/30 | 21/30 | 29/60 | — |
+
+  - Paired tests (sign test; Holm across H2 and H3):
+
+    | Test | Comparison | W/L/T | p | Holm p |
+    | --- | --- | --- | --- | --- |
+    | H1 | v2 vs one_shot | 11/0/49 | 0.001 | — |
+    | H2 | v2 vs two_sample | 11/1/48 | 0.0063 | 0.0126 |
+    | H3 | v2 vs repair_always | 4/5/51 | 1.0 | 1.0 |
+    | Extra | repair_always vs one_shot | 16/4/40 | 0.0118 | — |
+
+  - Reading:
+    - Under the Gemini rater, v2 beats one-shot and best-of-two.
+    - It does not beat always repairing, but it uses fewer actions (1.63 vs 1.97).
+    - The removal gain comes entirely from the crop-edit repair (0 → 8). Gate G2 had failed this rule on dev (2 vs 0).
+  - None of these numbers is human-rated. They may be reported only with that label.
+  - Files in `outputs/stage_e_artifacts/`: `judge_test.json`, `conditions_test.csv`, `cards_test.csv`, `gemini_ratings_test.csv`, `gemini_calls_test.jsonl`, `results_stage_e.json`, `results_stage_e.md`, and `stage_e_calls.jsonl` (updated). The edited images in `outputs/stage_e_test/` are not committed.

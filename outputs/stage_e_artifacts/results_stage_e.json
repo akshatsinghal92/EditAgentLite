@@ -1,0 +1,64 @@
+{
+  "rated_by": "gemini-3.1-pro-preview (automated rater; see rater_validation.md)",
+  "tasks": 60,
+  "conditions": {
+    "one_shot": {
+      "removal": 0,
+      "lighting": 12,
+      "all": 12,
+      "mean_actions": 1.0
+    },
+    "two_sample": {
+      "removal": 0,
+      "lighting": 13,
+      "all": 13,
+      "mean_actions": 2.0
+    },
+    "repair_always": {
+      "removal": 8,
+      "lighting": 16,
+      "all": 24,
+      "mean_actions": 1.97
+    },
+    "editagentlite_v2": {
+      "removal": 8,
+      "lighting": 15,
+      "all": 23,
+      "mean_actions": 1.63
+    }
+  },
+  "paired": {
+    "H1_eal_v2_vs_one_shot": {
+      "win": 11,
+      "loss": 0,
+      "tie": 49,
+      "p_sign_test": 0.001
+    },
+    "H2_eal_v2_vs_two_sample": {
+      "win": 11,
+      "loss": 1,
+      "tie": 48,
+      "p_sign_test": 0.0063,
+      "p_holm": 0.0126
+    },
+    "H3_eal_v2_vs_repair_always": {
+      "win": 4,
+      "loss": 5,
+      "tie": 51,
+      "p_sign_test": 1.0,
+      "p_holm": 1.0
+    },
+    "repair_always_vs_one_shot": {
+      "win": 16,
+      "loss": 4,
+      "tie": 40,
+      "p_sign_test": 0.0118
+    }
+  },
+  "oracle_any_candidate": {
+    "removal": 8,
+    "lighting": 21,
+    "all": 29
+  },
+  "H1_significant": true
+}

@@ -80,7 +80,7 @@ For the end of § Next steps in `report.tex`. About 150 words. Every number is f
 
 ## Optional README note
 
-> **Follow-up (partial).** A follow-up study (Stage E) tested smaller judges, targeted repair tools and an automated rater. It ended early when the cloud credits ran out. What finished: a model-free brightness/clipping check reached 0.79 balanced accuracy against human verdicts on first edits (lighting only, since no removal succeeded); sub-1B VLMs (SmolVLM) could not produce the required answer format; the "Thinking" Qwen judges were 20–40× slower than "Instruct" ones of the same size and failed to parse far more often; and Gemini 3.1 Pro failed our pre-set validation as a substitute rater. Details: [`final/stage_e/STAGE_E_PLAN.md`](final/stage_e/STAGE_E_PLAN.md) (run log) and [`outputs/stage_e_artifacts/`](outputs/stage_e_artifacts/).
+> **Follow-up (partial).** A follow-up study (Stage E) tested smaller judges, targeted repair tools and an automated rater. It ended early when the cloud credits ran out. What finished: a model-free brightness/clipping check reached 0.79 balanced accuracy against human verdicts on first edits (lighting only, since no removal succeeded); sub-1B VLMs (SmolVLM) could not produce the required answer format; the "Thinking" Qwen judges were 7–40× slower than "Instruct" ones of the same size and failed to parse far more often; and Gemini 3.1 Pro failed our pre-set validation as a substitute rater. Details: [`final/stage_e/STAGE_E_PLAN.md`](final/stage_e/STAGE_E_PLAN.md) (run log) and [`outputs/stage_e_artifacts/`](outputs/stage_e_artifacts/).
 
 ## Where things are
 

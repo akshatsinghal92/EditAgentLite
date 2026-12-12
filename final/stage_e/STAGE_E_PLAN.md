@@ -292,3 +292,9 @@ Each entry is dated (UTC) and records what changed from the text above.
     - rater `gemini-3.1-pro-preview`, prompt g2.
   - **Rater backend:** the code now takes the Vertex project from `GOOGLE_CLOUD_PROJECT` (`stage_e_common.gemini_client`), and every call logs its backend. The model ID and prompt are unchanged; only the billing project changed, from `cs771-513220` to `qna-asehgal9`. The scripts in this commit are byte-identical to the copies that ran on the VM.
   - Files: `config.json`, `cards_dev.csv`, `gemini_ratings_dev.csv`, `gemini_calls_dev.jsonl`, `gemini_calls_probe.jsonl` and `stage_e_calls.jsonl` (E2 tool calls) in `outputs/stage_e_artifacts/`.
+- **2026-12-12: E3 draw and source-only screen, committed before any E3 model call.**
+  - `draw` (seed 2027) excluded every task in `final/screening_*.csv` and every source in `final/manifest.csv`, giving 113 worksheet rows.
+  - `screen` used `gemini-3.1-pro-preview` via Vertex (`qna-asehgal9`), looking at the source image only, under the Stage A criteria: 60 accepted, 35 rejected, no failed answers. Most rejections were removals that would need a large unseen region generated.
+  - Manifest: **30 removal + 30 lighting**, 60 unique sources, none shared with the old 40 tasks. Files: `final/stage_e/screening_worksheet.csv`, `screening_decisions.csv`, `screening_log.csv`, `manifest.csv`.
+  - The optional J5 secondary run is not implemented in `stage_e_run.py` and is dropped, as the schedule allowed. The human spot check is not run, per the 12-06 decision.
+  - Next: `test --stage all` (edits, grounding, repair, J\* judge, assembly, cards), then Gemini test ratings, then `test --stage analyze`. Every E3 number is exploratory and rated by a model that failed validation V.

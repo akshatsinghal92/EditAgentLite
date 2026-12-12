@@ -1,0 +1,39 @@
+task_id,stage,reason
+removal_0089_0,screen,removing the laptop would require generating a large unseen region
+removal_0503_2,screen,removing them would require generating a large unseen region
+removal_0014_0,screen,removing the person would require generating a large unseen region
+removal_1054_1,screen,removing the countertop would require generating a large unseen region
+removal_0289_4,screen,removing the trailer would require generating a large unseen region
+removal_0420_1,screen,removing the bus would require generating a large unseen region
+removal_0402_0,screen,removing faces requires generating a large unseen region
+removal_1456_0,screen,removing it would require generating a large unseen region
+removal_0157_0,screen,duplicated objects
+removal_0243_4,screen,removing the appliance requires generating a large unseen region
+removal_0823_1,screen,named object is absent
+removal_1087_0,screen,removing it would require generating a large unseen region
+removal_0447_2,screen,removing the surfboard would require generating a large unseen region of sand
+removal_0581_2,screen,removing it would require generating a large unseen region
+removal_0306_6,screen,the object is absent
+removal_0309_1,automatic,Pilot source image (prompts were informed by pilot outputs).
+removal_0201_4,screen,ambiguous object (citrus slice vs orange-colored carrot slice)
+removal_0495_1,screen,removing it would require generating a large unseen region
+removal_0352_6,screen,named object is absent in the foreground
+removal_0134_4,screen,"removing the large magazine would require generating a large unseen region of the floor, laptop, and bag"
+removal_0514_0,screen,removing it would require generating a large unseen region
+removal_0096_1,automatic,Source image already used by an earlier same-category task in sampled order.
+removal_0652_5,screen,ambiguous object description
+removal_0432_5,screen,object absent
+removal_1027_0,screen,ambiguous (could refer to the power strip or one of the hanging wires)
+removal_0195_2,screen,removing the baby zebra would require generating a large unseen region of the adult zebra
+removal_0124_0,screen,ambiguous target (multiple jars on table)
+removal_0238_5,screen,removing the parking meter would require generating a large unseen region of the boy and background
+removal_0251_5,screen,removing it would require generating a large unseen region
+lighting_1101_5,screen,image already represents daytime
+lighting_0705_4,screen,targeted lighting change
+lighting_0121_7,screen,local brightness change request
+lighting_0626_4,screen,targeted lighting request
+lighting_0044_4,screen,targeted lighting change
+lighting_0098_3,screen,targeted lighting change
+lighting_0191_3,screen,targeted lighting request
+lighting_0686_3,automatic,Source image already used by an earlier same-category task in sampled order.
+lighting_0064_6,screen,lighting request is local/targeted

@@ -1,0 +1,61 @@
+task_id,source_id,instruction_index,category,direction,split,instruction,source_path,selection_seed
+removal_0875_3,0875,3,removal,,test,Remove the purple small round cake from the right.,data/complex_edit/real/images/0875.png,2027
+removal_0160_5,0160,5,removal,,test,Remove the utility pole wires in the sky.,data/complex_edit/real/images/0160.png,2027
+removal_0806_4,0806,4,removal,,test,Remove the steaming plate the central figure is being handed.,data/complex_edit/real/images/0806.png,2027
+removal_0984_6,0984,6,removal,,test,Remove the analog radiator from the wall underneath the windows.,data/complex_edit/real/images/0984.png,2027
+removal_0261_1,0261,1,removal,,test,Remove the small animal near the rocks in the back.,data/complex_edit/real/images/0261.png,2027
+removal_0063_0,0063,0,removal,,test,Remove the bird from the keyboard.,data/complex_edit/real/images/0063.png,2027
+removal_0231_0,0231,0,removal,,test,Remove the blood stains from the white surface.,data/complex_edit/real/images/0231.png,2027
+removal_0207_5,0207,5,removal,,test,Remove the bird from the sky.,data/complex_edit/real/images/0207.png,2027
+removal_0131_3,0131,3,removal,,test,Remove the trailer on the left side of the image.,data/complex_edit/real/images/0131.png,2027
+removal_0332_2,0332,2,removal,,test,Remove the red plastic string from the image.,data/complex_edit/real/images/0332.png,2027
+removal_0170_2,0170,2,removal,,test,Remove the traffic cone on the left.,data/complex_edit/real/images/0170.png,2027
+removal_0048_1,0048,1,removal,,test,Remove the red sauce streak from the plate.,data/complex_edit/real/images/0048.png,2027
+removal_0291_5,0291,5,removal,,test,Remove the visible chair near the flowers.,data/complex_edit/real/images/0291.png,2027
+removal_0526_4,0526,4,removal,,test,Remove the laptop from the smaller side table.,data/complex_edit/real/images/0526.png,2027
+removal_0232_4,0232,4,removal,,test,Remove the dish from the table.,data/complex_edit/real/images/0232.png,2027
+removal_1286_0,1286,0,removal,,test,Remove the printer on the shelf.,data/complex_edit/real/images/1286.png,2027
+removal_0360_5,0360,5,removal,,test,Remove the small islets from the horizon.,data/complex_edit/real/images/0360.png,2027
+removal_0242_0,0242,0,removal,,test,Remove the pink bucket in the scene.,data/complex_edit/real/images/0242.png,2027
+removal_0064_0,0064,0,removal,,test,Remove the eyeglasses case.,data/complex_edit/real/images/0064.png,2027
+removal_1801_3,1801,3,removal,,test,Remove the items on top of the printer.,data/complex_edit/real/images/1801.png,2027
+removal_0895_0,0895,0,removal,,test,Remove the umbrella held by the person in the foreground.,data/complex_edit/real/images/0895.png,2027
+removal_0031_0,0031,0,removal,,test,Remove the ball from the scene.,data/complex_edit/real/images/0031.png,2027
+removal_0046_5,0046,5,removal,,test,Remove the sky's left-side uppermost tree branches.,data/complex_edit/real/images/0046.png,2027
+removal_0256_0,0256,0,removal,,test,Remove the pizza from the table.,data/complex_edit/real/images/0256.png,2027
+removal_0295_1,0295,1,removal,,test,Remove the soccer ball from the basket.,data/complex_edit/real/images/0295.png,2027
+removal_0039_1,0039,1,removal,,test,Remove the eyeglasses from the sink counter.,data/complex_edit/real/images/0039.png,2027
+removal_0538_3,0538,3,removal,,test,Remove the traffic light from the left side.,data/complex_edit/real/images/0538.png,2027
+removal_0739_0,0739,0,removal,,test,Remove the graffiti from the truck.,data/complex_edit/real/images/0739.png,2027
+removal_0263_1,0263,1,removal,,test,Remove the toaster on the counter.,data/complex_edit/real/images/0263.png,2027
+removal_0057_0,0057,0,removal,,test,Remove the construction crane.,data/complex_edit/real/images/0057.png,2027
+lighting_0312_4,0312,4,lighting,up,test,Brighten the lighting slightly.,data/complex_edit/real/images/0312.png,2027
+lighting_0461_0,0461,0,lighting,up,test,Brighten the image.,data/complex_edit/real/images/0461.png,2027
+lighting_0165_4,0165,4,lighting,up,test,Brighten the lighting.,data/complex_edit/real/images/0165.png,2027
+lighting_1113_5,1113,5,lighting,down,test,Dim the lighting.,data/complex_edit/real/images/1113.png,2027
+lighting_0372_5,0372,5,lighting,up,test,Increase the brightness of the image.,data/complex_edit/real/images/0372.png,2027
+lighting_0247_4,0247,4,lighting,down,test,Dim the lighting to resemble dawn or dusk.,data/complex_edit/real/images/0247.png,2027
+lighting_0055_0,0055,0,lighting,up,test,Brighten the image.,data/complex_edit/real/images/0055.png,2027
+lighting_0367_4,0367,4,lighting,up,test,Brighten the image slightly.,data/complex_edit/real/images/0367.png,2027
+lighting_0296_6,0296,6,lighting,down,test,Dim the overall lighting.,data/complex_edit/real/images/0296.png,2027
+lighting_0049_3,0049,3,lighting,up,test,Increase the brightness slightly.,data/complex_edit/real/images/0049.png,2027
+lighting_0233_1,0233,1,lighting,up,test,Increase the overall brightness of the image.,data/complex_edit/real/images/0233.png,2027
+lighting_0499_3,0499,3,lighting,up,test,Increase the overall brightness.,data/complex_edit/real/images/0499.png,2027
+lighting_0216_5,0216,5,lighting,up,test,Enhance the overall brightness.,data/complex_edit/real/images/0216.png,2027
+lighting_0420_6,0420,6,lighting,down,test,Dim the overall lighting.,data/complex_edit/real/images/0420.png,2027
+lighting_0136_0,0136,0,lighting,up,test,Brighten the overall lighting.,data/complex_edit/real/images/0136.png,2027
+lighting_0846_3,0846,3,lighting,up,test,Increase the overall brightness.,data/complex_edit/real/images/0846.png,2027
+lighting_0168_5,0168,5,lighting,down,test,Dim the lighting.,data/complex_edit/real/images/0168.png,2027
+lighting_1338_5,1338,5,lighting,down,test,Dim the overall lighting.,data/complex_edit/real/images/1338.png,2027
+lighting_0460_7,0460,7,lighting,up,test,Increase the overall brightness of the image.,data/complex_edit/real/images/0460.png,2027
+lighting_0503_6,0503,6,lighting,down,test,Dim the overall lighting.,data/complex_edit/real/images/0503.png,2027
+lighting_1005_3,1005,3,lighting,up,test,Brighten the image slightly.,data/complex_edit/real/images/1005.png,2027
+lighting_0429_4,0429,4,lighting,up,test,Brighten the overall lighting.,data/complex_edit/real/images/0429.png,2027
+lighting_0307_2,0307,2,lighting,up,test,Brighten the lighting.,data/complex_edit/real/images/0307.png,2027
+lighting_0010_2,0010,2,lighting,up,test,Brighten the overall lighting.,data/complex_edit/real/images/0010.png,2027
+lighting_0458_2,0458,2,lighting,up,test,Increase the brightness.,data/complex_edit/real/images/0458.png,2027
+lighting_0238_2,0238,2,lighting,up,test,Brighten the image.,data/complex_edit/real/images/0238.png,2027
+lighting_0037_2,0037,2,lighting,up,test,Brighten the scene to mimic strong sunlight.,data/complex_edit/real/images/0037.png,2027
+lighting_0034_3,0034,3,lighting,up,test,Brighten the image to depict direct noon sunlight.,data/complex_edit/real/images/0034.png,2027
+lighting_0018_4,0018,4,lighting,up,test,Brighten the scene.,data/complex_edit/real/images/0018.png,2027
+lighting_0580_4,0580,4,lighting,up,test,Increase the overall brightness.,data/complex_edit/real/images/0580.png,2027

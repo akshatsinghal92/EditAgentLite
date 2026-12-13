@@ -318,10 +318,9 @@ Otherwise accept. Answer with one JSON object: {{"decision": "accept" or "reject
 
 
 def screen(model):
-    from google import genai
     from google.genai import types
-    client = genai.Client(vertexai=True, project=os.environ.get("GOOGLE_CLOUD_PROJECT", "cs771-513220"),
-                          location=os.environ.get("GOOGLE_CLOUD_LOCATION", "global"))
+    from stage_e_common import gemini_client
+    client, backend = gemini_client()
     with (STAGE_E / "screening_worksheet.csv").open(newline="") as stream:
         worksheet = list(csv.DictReader(stream))
     decisions = []
@@ -351,7 +350,7 @@ def screen(model):
                 except Exception as exc:
                     answer = {"decision": None, "reason": str(exc)[:200]}
             decision = {"task_id": row["task_id"], "decision": answer.get("decision"), "reason": answer.get("reason"),
-                        "screener": f"{model} (automated, source image only, before any model output)"}
+                        "screener": f"{model} via {backend} (automated, source image only, before any model output)"}
         decisions.append(decision)
         if decision["decision"] == "accept":
             accepted[row["category"]] += 1

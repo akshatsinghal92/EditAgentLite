@@ -278,3 +278,52 @@ Each entry is dated (UTC) and records what changed from the text above.
   - **New:** J7 (8B-Thinking) finished with 10/71 parse failures at 82.7 s per call. The Qwen accuracies were computed for the first time. Balanced accuracy on first edits (n = 30): 2B-Instruct 0.652, 2B-Thinking 0.366, 4B-Instruct 0.587, **4B-Thinking (the Stage A–C judge) 0.295**, 8B-Instruct 0.652, 8B-Thinking 0.696, against 0.792 for J1-pixel.
   - **Correction to the 12-07 entry:** "20–40× slower" holds for 4B (about 40×) and 8B (about 19×), but not for 2B (104.8 s against 14.7 s, about 7×). The correct range is 7–40×.
   - The same Run 1 also ran the E2 dev steps, the Gemini dev ratings (Vertex AI, `qna-asehgal9`) and `dev-gate`. Gate G2 passed on the lighting rule only. These outputs are post-deadline and exploratory under the 12-06 decision, and they are **not** in this commit. Any E3 run from here is a post-deadline follow-up and is not part of the submitted project.
+- **2026-12-11: report updates allowed until 12-17, so E3 resumes. This commit is the Stage E freeze** (plan, E2 step 4). It is committed before the E3 draw.
+  - E2 dev ran in Run 1 (above) on the old 40 tasks:
+    - Florence-2-base boxed all 20 removal sources. Two boxes covered more than 50% of the image (`removal_0548_0` hard drive, `removal_0808_1` train), so those tasks are `unsupported_repair`. That leaves 36 BAGEL crop edits (2 margins), 72 pasted variants (2 feathers) and 40 gamma variants.
+    - Gemini dev ratings: 152 cards, 445 calls ok and 11 failed; 10 cards have fewer than 3 valid runs. These are tuning notes only, under the 12-06 "exploratory only" decision.
+  - **Gate G2: passed on the lighting rule.** Gamma repair succeeded on 16 lighting tasks against 10 for the first edit (+6; the rule needs at least +3). The removal rule failed: 2 crop-edit successes against 0 first-edit successes, where the rule needs at least 6 of 20.
+  - **Frozen in `final/stage_e/config.json`:**
+    - J\* = `J1-pixel`, with thresholds fit on the 71 human-rated + 152 Gemini-rated dev candidates;
+    - removal setting `m50_f05` (margin 0.5, feather 0.05);
+    - gamma 1.3 up, 0.87 down;
+    - grounding Florence-2-base;
+    - 30 tasks per category;
+    - rater `gemini-3.1-pro-preview`, prompt g2.
+  - **Rater backend:** the code now takes the Vertex project from `GOOGLE_CLOUD_PROJECT` (`stage_e_common.gemini_client`), and every call logs its backend. The model ID and prompt are unchanged; only the billing project changed, from `cs771-513220` to `qna-asehgal9`. The scripts in this commit are byte-identical to the copies that ran on the VM.
+  - Files: `config.json`, `cards_dev.csv`, `gemini_ratings_dev.csv`, `gemini_calls_dev.jsonl`, `gemini_calls_probe.jsonl` and `stage_e_calls.jsonl` (E2 tool calls) in `outputs/stage_e_artifacts/`.
+- **2026-12-12: E3 draw and source-only screen, committed before any E3 model call.**
+  - `draw` (seed 2027) excluded every task in `final/screening_*.csv` and every source in `final/manifest.csv`, giving 113 worksheet rows.
+  - `screen` used `gemini-3.1-pro-preview` via Vertex (`qna-asehgal9`), looking at the source image only, under the Stage A criteria: 60 accepted, 35 rejected, no failed answers. Most rejections were removals that would need a large unseen region generated.
+  - Manifest: **30 removal + 30 lighting**, 60 unique sources, none shared with the old 40 tasks. Files: `final/stage_e/screening_worksheet.csv`, `screening_decisions.csv`, `screening_log.csv`, `manifest.csv`.
+  - The optional J5 secondary run is not implemented in `stage_e_run.py` and is dropped, as the schedule allowed. The human spot check is not run, per the 12-06 decision.
+  - Next: `test --stage all` (edits, grounding, repair, J\* judge, assembly, cards), then Gemini test ratings, then `test --stage analyze`. Every E3 number is exploratory and rated by a model that failed validation V.
+- **2026-12-12: E3 test run (Run 2) completed in one pass.**
+  - Started at about 07:00 UTC on the same VM, from the commit above, with `config.json` unchanged. The chain was `test --stage all`, then `gemini_rater.py --tag test`, then `test --stage analyze`. It finished and powered the VM off at 08:38 UTC (`guestTerminate`, not a preemption). There were no tracebacks in `run2.log`, and every BAGEL, Florence and repair job reported `ok`.
+  - Outputs: 240 condition rows (60 tasks × 4 conditions) and 178 test cards.
+  - Gemini test ratings: 534 calls, 518 ok and 16 failed. 16 cards have fewer than 3 valid runs.
+  - **Results (rated by Gemini, exploratory only; the rater failed validation V):**
+
+    | Condition | Removal | Lighting | All | Mean actions |
+    | --- | --- | --- | --- | --- |
+    | one_shot | 0/30 | 12/30 | 12/60 | 1.0 |
+    | two_sample | 0/30 | 13/30 | 13/60 | 2.0 |
+    | repair_always | 8/30 | 16/30 | 24/60 | 1.97 |
+    | editagentlite_v2 | 8/30 | 15/30 | 23/60 | 1.63 |
+    | oracle (best of first, second and repair) | 8/30 | 21/30 | 29/60 | — |
+
+  - Paired tests (sign test; Holm across H2 and H3):
+
+    | Test | Comparison | W/L/T | p | Holm p |
+    | --- | --- | --- | --- | --- |
+    | H1 | v2 vs one_shot | 11/0/49 | 0.001 | — |
+    | H2 | v2 vs two_sample | 11/1/48 | 0.0063 | 0.0126 |
+    | H3 | v2 vs repair_always | 4/5/51 | 1.0 | 1.0 |
+    | Extra | repair_always vs one_shot | 16/4/40 | 0.0118 | — |
+
+  - Reading:
+    - Under the Gemini rater, v2 beats one-shot and best-of-two.
+    - It does not beat always repairing, but it uses fewer actions (1.63 vs 1.97).
+    - The removal gain comes entirely from the crop-edit repair (0 → 8). Gate G2 had failed this rule on dev (2 vs 0).
+  - None of these numbers is human-rated. They may be reported only with that label.
+  - Files in `outputs/stage_e_artifacts/`: `judge_test.json`, `conditions_test.csv`, `cards_test.csv`, `gemini_ratings_test.csv`, `gemini_calls_test.jsonl`, `results_stage_e.json`, `results_stage_e.md`, and `stage_e_calls.jsonl` (updated). The edited images in `outputs/stage_e_test/` are not committed.

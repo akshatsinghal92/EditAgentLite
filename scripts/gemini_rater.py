@@ -13,7 +13,7 @@ gemini_ratings_<tag>.csv and must never be presented as human ratings.
   # Rate any card list (CSV with case_id, task_id, instruction, source, candidate)
   python3 scripts/gemini_rater.py --cards outputs/stage_e_artifacts/cards_dev.csv --tag dev
 
-Auth: Application Default Credentials (the VM's service account); no API key.
+Auth: Vertex AI with Application Default Credentials; project from GOOGLE_CLOUD_PROJECT (see stage_e_common.gemini_client).
 EDITAGENTLITE_FAKE_MODELS=1 answers locally without calling Vertex (plumbing tests only).
 """
 
@@ -85,15 +85,16 @@ class Rater:
         self.calls_path = calls_path
         self.lock = threading.Lock()
         self.client = None
+        self.backend = "fake"
         if not FAKE:
-            from google import genai
             from google.genai import types
+            from stage_e_common import gemini_client
             self.types = types
-            self.client = genai.Client(vertexai=True, project=PROJECT, location=LOCATION)
+            self.client, self.backend = gemini_client()
 
     def ask(self, jpeg, case_id, run):
         row = {"case_id": case_id, "run": run, "model": self.model, "prompt_version": PROMPT_VERSION,
-               "fake": FAKE, "location": LOCATION}
+               "fake": FAKE, "location": LOCATION, "backend": self.backend}
         answer, raw, usage, error = None, None, None, None
         with Timer() as timer:
             for attempt in range(6):

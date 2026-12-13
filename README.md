@@ -183,6 +183,29 @@ Yes. All three raters agreed on almost every image:
 
 The κ of −0.005 for requested change is a known artefact of near-unanimous data: 212 of 213 votes were "yes". The 70/71 unanimity is the meaningful figure there.
 
+### 5.5 Follow-up (Stage E, after submission; exploratory)
+
+After the main experiment we ran a follow-up study (Stage E) that tested smaller judges, targeted repair tools and an automated rater. **It does not change any result above**, which are human-rated and final. The plan, every deviation and the full run log are in [`final/stage_e/STAGE_E_PLAN.md`](final/stage_e/STAGE_E_PLAN.md). Results are in [`outputs/stage_e_artifacts/`](outputs/stage_e_artifacts/).
+
+**Judge-size study (E1)**, on the same 71 human-rated candidates ([`judge_study.md`](outputs/stage_e_artifacts/judge_study.md)):
+- A model-free brightness/clipping check reached **0.79** balanced accuracy on first edits. This rests on lighting alone, since no removal candidate succeeded.
+- No Qwen3-VL judge from 2B to 8B beat it. The best was 8B-Thinking at 0.70.
+- The sub-1B VLMs (SmolVLM-256M and -500M) gave no readable verdict on 71/71 and 70/71 candidates.
+- The "Thinking" Qwen judges were **7–40× slower** than the "Instruct" ones of the same size (e.g. 4B: 98 s against 2.4 s per call) and failed to parse more often.
+
+**Automated rater (V):** Gemini 3.1 Pro matched the human consensus on 64/71 candidates (κ 0.68). It **failed** our pre-set validation, because it accepted 4 edits the human raters rejected, against a limit of 3.
+
+**Fresh 60-task run (E3).** These are new tasks (seed 2027) with none shared with the main experiment. The loop used the pixel check as its judge plus two repair tools: crop-and-re-edit for removal and gamma correction for lighting. **Gemini rated every result, not humans, and Gemini failed validation V, so these numbers are exploratory only.**
+
+| Condition (Gemini-rated) | Removal | Lighting | All | Edit actions / task |
+| --- | ---: | ---: | ---: | ---: |
+| One-shot | 0/30 | 12/30 | 12/60 | 1.00 |
+| Two-sample | 0/30 | 13/30 | 13/60 | 2.00 |
+| Always repair | 8/30 | 16/30 | 24/60 | 1.97 |
+| EditAgentLite v2 | 8/30 | 15/30 | 23/60 | 1.63 |
+
+Per task, v2 won 11, lost 0 and tied 49 against one-shot (sign test p = 0.001). Against two-sample it won 11 and lost 1 (Holm p = 0.013). It did not beat always repairing (4 wins, 5 losses), but it used fewer actions. The removal gain comes entirely from the crop repair, which edits only the object's region. That is consistent with the editor diagnosis in Conclusion 3, but it still needs human ratings to confirm.
+
 ## 6. Conclusions
 
 1. **The idea is sound in structure, but the components aren't ready.** EditAgentLite stayed within budget (1.37 actions per task) and did the right thing on several tasks: it stopped early on good edits, kept a good edit when two-sample picked a bad one, and diagnosed real artifacts. But it did not improve success: 6/30 against one-shot's 7/30.
